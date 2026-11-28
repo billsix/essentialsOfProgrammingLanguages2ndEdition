@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+#
+# test.sh -- run all of the book's code under one Scheme system and report.
+#
+#   bash entrypoint/test.sh [chez|gambit]        (default: chez)
+#
+# Each group runs in a process of its own (<system>/run-group.scm), so a group
+# that stops with an error does not take the others with it. Three kinds of
+# group:
+#
+#   test...     a group of upstream/all-tests.scm: chapter files plus their
+#               tests in the book's test harness. The book's driver ends by
+#               printing "no bugs found" whatever happened, so the verdict
+#               comes from the harness's own lines: the group passes when its
+#               process exits 0, it ran at least one test, and the harness
+#               printed no "incorrect" line.
+#   output      test7-6: the logic-programming examples of section 7.6 print
+#               their answers and the book gives the harness nothing to compare
+#               them with. It passes when its output is the recorded one,
+#               expected-output/test7-6.txt (the same under both systems).
+#   load:FILE   a file all-tests.scm does not cover (chapters 1 and 2, and
+#               8-5.scm, which has no top-level entry). It passes when it loads
+#               without an error. 2-3-4.scm is loaded after 2-3-2.scm, whose
+#               list-find-position it uses.
+#
+# Run from the repository root (the Makefile does). Logs: $TEST_LOG_DIR, one
+# file per group (default: a fresh temporary directory, named at the end).
+set -uo pipefail
+
+system="${1:-chez}"
+# run_group GROUP: run one group under the chosen system, output on stdout.
+case "$system" in
+    chez)
+        run_group() { scheme --script chez/run-group.scm "$1"; }
+        ;;
+    gambit)
+        # gsi takes further arguments as files to load, so the group travels in
+        # the environment.
+        run_group() { EOPL_GROUP="$1" gsi gambit/run-group.scm; }
+        ;;
+    *)
+        echo "usage: test.sh [chez|gambit]" >&2
+        exit 2
+        ;;
+esac
+
+# The groups of upstream/all-tests.scm's do-all-tests, in its order, then the
+# files it leaves out.
+groups=(
+    load:1.scm
+    load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm load:2-3-2.scm,2-3-4.scm load:2-4.scm
+    load:2-unify.scm
+    test3-5 test3-6-1 test3-6-2 test3-6-3 test3-7 test3-8-1 test3-8-2 test3-8-3 test3-9
+    test4-2 test4-3 test4-4
+    test5-1 test5-2 test5-3 test5-4
+    test6
+    test7-1 test7-2a test7-2b test7-3 test7-4 test7-5 test7-6
+    test8-4 test8-4danvy test8-5print test8-5set
+    load:8-5.scm
+)
+expected_output=expected-output
+
+log_dir="${TEST_LOG_DIR:-$(mktemp -d)}"
+mkdir -p "$log_dir"
+
+status=0
+total=0
+printf '%-28s %6s %9s  %s\n' group tests incorrect result
+for group in "${groups[@]}"; do
+    log="$log_dir/${group//[:,]/_}.log"
+    run_group "$group" >"$log" 2>&1 </dev/null
+    exit_code=$?
+    tests="$(grep -c '^test: ' "$log")"
+    incorrect="$(grep -c '^incorrect$' "$log")"
+    total=$((total + tests))
+    if [ "$exit_code" -ne 0 ]; then
+        result="FAIL (stopped with an error, exit $exit_code)"
+    elif [ "${group#load:}" != "$group" ]; then
+        result="pass (loads)"
+    elif [ -f "$expected_output/$group.txt" ]; then
+        if cmp -s "$log" "$expected_output/$group.txt"; then
+            result="pass (output as recorded)"
+        else
+            result="FAIL (output differs from $expected_output/$group.txt)"
+        fi
+    elif [ "$tests" -eq 0 ]; then
+        result="FAIL (ran no test)"
+    elif [ "$incorrect" -ne 0 ]; then
+        result="FAIL"
+    else
+        result="pass"
+    fi
+    case "$result" in FAIL*) status=1 ;; *) ;; esac
+    printf '%-28s %6s %9s  %s\n' "$group" "$tests" "$incorrect" "$result"
+done
+echo "$system: $total tests in ${#groups[@]} groups; logs in $log_dir"
+exit $status

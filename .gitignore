@@ -1,0 +1,7 @@
+# Saved image tars (make image-export).
+*.tar
+# Object files a Scheme compiler may leave beside a source file.
+*.so
+*.o
+*.o[0-9]*
+*.fasl

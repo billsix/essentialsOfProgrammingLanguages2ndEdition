@@ -1,0 +1,15 @@
+sllgen.scm 2000-09-25 11:48
+define-datatype.scm version J3 2002-01-02 10:55
+test-harness.scm: unified test harness 2000-12-21 15:24
+test-suite.scm: unified test suite 2001-05-10 16:08
+EOPL test loader 2000-12-27 16:43
+7-6.scm 2001-01-05 18:43
+(("append" "empty" ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty")))) ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+(("append" ("cons" 1 "empty") ("cons" 2 ("cons" 3 ("cons" 4 "empty"))) ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+(("append" ("cons" 1 ("cons" 2 "empty")) ("cons" 3 ("cons" 4 "empty")) ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+(("append" ("cons" 1 ("cons" 2 ("cons" 3 "empty"))) ("cons" 4 "empty") ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+(("append" ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty")))) "empty" ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+
+(("append" ("cons" 1 ("cons" 2 "empty")) ("cons" 3 ("cons" 4 "empty")) ("cons" 1 ("cons" 2 ("cons" 3 ("cons" 4 "empty"))))))
+
+(("likes" "mary" "wine") ("likes" "john" "wine"))
