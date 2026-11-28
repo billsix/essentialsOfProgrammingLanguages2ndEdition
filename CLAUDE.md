@@ -26,16 +26,37 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
   `make versions`.
 
 **`make test` is the gate.** It runs all of the book's code under Chez Scheme and then under Gambit Scheme,
-each group in a process of its own: the 27 groups of the book's test harness (820 tests), the examples of section 7.6 against their
-recorded output, and a plain load of the nine files that have no tests. Both systems pass as of 2026-11-28.
-What Chez 10 needed, and how the gate reads results: `tasks/reference/chez-scheme-notes.md`; what Gambit
-needed: `tasks/reference/gambit-scheme-notes.md`.
+each group in a process of its own: the 27 groups of the book's test harness (820 tests), the examples of
+section 7.6 against their recorded output, and a plain load of the nine files that have no tests. Both systems
+pass as of 2026-11-28. What Chez 10 needed, and how the gate reads results:
+`tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`.
 
-The open task:
+**Latest review:** `tasks/review/2026/11/28/repo-review.md` (a frozen record; act on it through tasks
+that cite its sections). It found defects in the authors' code, which are recorded and not yet fixed.
 
-1. `tasks/audit-the-source-code.md` — a full audit of the code.
+**Decided 2026-11-28 (William Emerison Six <billsix@gmail.com>):** `upstream/` stays as imported, and the
+defects are fixed in a copy of the code under `src/` and `tests/`. The copy does not exist yet; making it
+is the first task below, and until it is done there is nowhere to fix the authors' code.
 
-Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-licence.md`.
+Open tasks, all proposed and waiting for his go-ahead:
+
+1. `tasks/copy-the-authors-code-into-editable-folders.md` — the copy; the next five depend on it, in this
+   order:
+   `tasks/make-the-test-suite-run-every-test-it-writes.md`,
+   `tasks/fix-the-defects-that-give-wrong-answers.md`,
+   `tasks/add-tests-for-the-files-that-have-none.md`,
+   `tasks/fix-the-wrong-and-missing-error-messages.md`,
+   `tasks/readme-table-of-what-to-type-per-chapter.md`.
+2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four options, put off
+   by him on 2026-11-28 ("we will deal with that later").
+3. Three research tasks about other books' code, each for a repository of its own:
+   `tasks/research-source-code-for-the-schemer-books.md`, `tasks/research-source-code-for-sicp.md`,
+   `tasks/research-source-code-for-paip.md`.
+
+Reference documents: `tasks/reference/upstream-file-inventory.md` (each chapter file: what it defines,
+what it needs loaded first, what to type), `tasks/reference/upstream-infrastructure.md` (how `sllgen.scm`,
+`define-datatype.scm` and the test harness work), `tasks/reference/scheme-portability.md` (where the code
+leaves R5RS, and the result on each of the ten systems).
 
 ## How the upstream code is laid out (from `upstream/README`)
 
@@ -60,19 +81,25 @@ Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-lic
   chapter file (or group) in turn and runs that chapter's tests (`run-all`, `check-all`, `interpret-all`,
   `translate-all`, `cps-all`). Its last line, "no bugs found", is printed whatever happened, so
   this repository's gate does not use it.
-- **Not in the README:** `2-3-4.scm` needs `2-3-2.scm` loaded first; `8-5.scm` has no top-level entry and no
-  tests; the chapter 1 and 2 files have no tests; `7-6.scm` prints its examples' answers without checking
-  them.
+- **Not in the README:** `2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first; `8-5.scm` is not in
+  `all-tests.scm` and has no tests (its entries are `run` and `test-all`, not `cps`); the chapter 1 and 2
+  files have no tests; `7-6.scm` prints its examples' answers without checking them.
+- **What "820 tests" counts:** the "test:" lines the harness prints. `test-suite.scm` writes 162 tests,
+  147 survive loading (a later test replaces an earlier one of the same name), and each runs under every
+  chapter file whose language includes it; 86 of the 820 lines are tests marked not to run.
 
 ## Scheme system
 
-Decided 2026-11-28 (William Emerison Six <billsix@gmail.com>): run the code first with the Scheme the agent
-recommended, **Chez Scheme**, which the authors tested and ship an init file for; support for **Gambit
-Scheme**, the maintainer's favourite, is the follow-up task. The image is to carry every Scheme system
-Fedora 45 packages (`chez-scheme` 10.3.0, `gambit-c` 4.9.7, `guile30`, `racket`, `chicken`, `gauche`,
-`chibi-scheme`, `bigloo`, `kawa`, `sigscheme`; Scheme 48, which the authors also tested, is not packaged).
+The gate runs the code under two systems (decided 2026-11-28, William Emerison Six <billsix@gmail.com>):
+**Chez Scheme**, which the authors tested and ship an init file for, and **Gambit Scheme**, the maintainer's
+favourite. The image carries every Scheme system Fedora 45 packages (`chez-scheme` 10.3.0, `gambit-c` 4.9.7,
+`guile30`, `racket`, `chicken`, `gauche`, `chibi-scheme`, `bigloo`, `kawa`, `sigscheme`; Scheme 48, which the
+authors also tested, is not packaged).
 
-Both run all of the book's code (2026-11-28). The other eight systems in the image have not been given it.
+Both run all of the book's code (2026-11-28). Of the other eight, tried once each the same day, Chicken,
+Gauche and Guile pass every group with no adjustment, Racket passes all but one, and Bigloo, Chibi, Kawa
+and SigScheme stop early (`tasks/reference/scheme-portability.md`). None is in the gate; asked whether to
+add the three that pass, the maintainer answered "not yet" (2026-11-28).
 
 ## Licence
 
@@ -84,8 +111,9 @@ is CC BY-NC 3.0; Racket's `eopl` package is Apache-2.0 or MIT) and the maintaine
 with its origin stated, the repository has no `LICENSE` file, and no file claims rights over the authors'
 code.
 
-**If something in the authors' code looks wrong, tell the maintainer; do not fix it or work around it**
-(2026-11-28).
+**If something in the authors' code looks wrong, tell the maintainer, and never change `upstream/`.**
+A fix goes in the copy (`src/`, `tests/`) once `tasks/copy-the-authors-code-into-editable-folders.md` has
+made it, through a task (2026-11-28).
 
 ## Conventions
 

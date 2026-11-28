@@ -58,18 +58,20 @@ standard input. Two things call it:
 and reads the harness's lines: "test: " begins a test, "incorrect" on a line of its own marks a wrong
 answer. The kinds of group, and what passing means for each, are in the header of `entrypoint/test.sh`.
 
-Three things about the book's files that the gate had to learn:
+Four things about the book's files that shape the gate:
 
 - **`7-6.scm`** (logic programming) has a `run-all` that prints the answers of its examples; the harness is
   not involved and the book supplies nothing to compare them with. The gate compares the output with a
   recorded copy, `expected-output/test7-6.txt`, made from Chez's run on 2026-11-28 (Gambit prints the same). It guards against a
   change, and gives a second Scheme system something to agree with; it does not prove the answers right.
-- **`8-5.scm`** has no top-level entry (no `cps-all`) and is not in `all-tests.scm`. Its banner calls it
-  "eight-4.scm". The gate only loads it.
-- **`2-3-4.scm` needs `2-3-2.scm` loaded first**: it binds `rib-find-position` to `list-find-position`,
-  which `2-3-2.scm` defines. `upstream/README` lists the load groups of chapters 3, 5 and 6 and does not
-  mention this one. The gate loads the two in order. The chapter 1 and 2 files have no tests in
-  `test-suite.scm`; the gate only loads them.
+- **`8-5.scm`** is not in `all-tests.scm` and has no `cps` or `cps-all`; its entries are `run` and
+  `test-all`. Its banner calls it "eight-4.scm". The gate only loads it.
+- **`2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first**, for its `list-find-position`:
+  `2-3-3.scm`'s `apply-env` calls it, and `2-3-4.scm` binds `rib-find-position` to it. `upstream/README`
+  lists the load groups of chapters 3, 5 and 6 and does not mention this one. The gate loads `2-3-4.scm`
+  after `2-3-2.scm`. It loads `2-3-3.scm` alone, which passes because loading calls nothing; a call of
+  `apply-env` would fail (`tasks/add-tests-for-the-files-that-have-none.md` puts that right).
+- **The chapter 1 and 2 files have no tests** in `test-suite.scm`; the gate only loads them.
 
 ## Not a problem, though expected to be
 
@@ -83,4 +85,5 @@ Three things about the book's files that the gate had to learn:
 `entrypoint/scheme-versions.sh` prints each one's version and is run at the end of the image build.
 Commands: `bigloo`, `scheme` (Chez), `chibi-scheme`, `csi` (Chicken), `gsi` (Gambit), `gosh` (Gauche),
 `guile3.0`, `kawa`, `racket`, `sscm` (SigScheme, which has no version option). Chez and Gambit run the
-book's code; the other eight have not been given it.
+book's code in the gate; what each of the other eight did with it is in
+`tasks/reference/scheme-portability.md`.
