@@ -7,7 +7,7 @@
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §2.2, §5.2, §6.5 F3, F4
 **Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`; after
-`tasks/make-the-test-suite-run-every-test-it-writes.md`.
+`tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`.
 
 ## BLUF
 

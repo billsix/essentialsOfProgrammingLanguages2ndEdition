@@ -53,7 +53,7 @@ defects are fixed in the copy under `src/` and `tests/`.
 Open tasks:
 
 1. The five that fix the copy, in this order:
-   `tasks/make-the-test-suite-run-every-test-it-writes.md`,
+   `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`,
    `tasks/fix-the-defects-that-give-wrong-answers.md`,
    `tasks/add-tests-for-the-files-that-have-none.md`,
    `tasks/fix-the-wrong-and-missing-error-messages.md`,
