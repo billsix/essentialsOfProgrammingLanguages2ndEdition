@@ -6,7 +6,7 @@
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §4.1, §6.6 F1
-**Depends on:** `tasks/copy-the-authors-code-into-editable-folders.md`; do
+**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`; do
 `tasks/make-the-test-suite-run-every-test-it-writes.md` first, so the new tests go into a harness that
 keeps them.
 

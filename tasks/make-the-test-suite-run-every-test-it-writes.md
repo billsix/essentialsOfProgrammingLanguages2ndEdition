@@ -6,7 +6,7 @@
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §2.3, §4.2, §5.1, §6.1, §6.2, §6.3, §6.4 F1, F4
-**Depends on:** `tasks/copy-the-authors-code-into-editable-folders.md` (the edits are to `tests/` and
+**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md` (the edits are to `tests/` and
 `src/`, which that task creates).
 
 ## BLUF

@@ -29,7 +29,7 @@ and publishes the authors' 56 files, unmodified.
 
 **The edited copy (2026-11-28).** The review of that day found defects in the authors' code, and the
 maintainer decided to copy the code into `src/` and `tests/` and fix the copy, leaving `upstream/` as imported
-(`tasks/copy-the-authors-code-into-editable-folders.md`). He knew what that adds: "I know I will still need to
+(`tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`). He knew what that adds: "I know I will still need to
 ask upstream copyright holders. I will deal with that later" (William Emerison Six <billsix@gmail.com>). Asked
 for the choice among the four options the same day, he answered "we will deal with that later". Two
 consequences for the options below: a request to the authors (option 1) has to cover publishing modified

@@ -53,7 +53,7 @@ adapted from a file by Will Clinger; `scm-init.scm` carries an RCS id naming `le
 - **An edited copy is planned, and it widens what has to be asked.** After the review of 2026-11-28 found
   defects in the authors' code, the maintainer decided to copy it into `src/` and `tests/` and fix the copy
   (William Emerison Six <billsix@gmail.com>, 2026-11-28: "I know I will still need to ask upstream
-  copyright holders. I will deal with that later"; the task is `tasks/copy-the-authors-code-into-editable-folders.md`). Once the copy changes, the
+  copyright holders. I will deal with that later"; the task is `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`). Once the copy changes, the
   repository publishes modified versions of the authors' files as well as the originals. In the agent's
   reading that needs the authors' permission as much as redistribution does. The copy carries no licence
   and no claim of rights, and every change to it is listed in `tasks/reference/changes-from-upstream.md`

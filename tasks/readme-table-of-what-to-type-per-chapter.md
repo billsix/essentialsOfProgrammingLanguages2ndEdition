@@ -6,7 +6,7 @@
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §3 F6
-**Depends on:** `tasks/copy-the-authors-code-into-editable-folders.md` (the README describes the folders it
+**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md` (the README describes the folders it
 creates). Best done last of the five tasks that follow the copy, so the table shows the code as fixed.
 
 ## BLUF
