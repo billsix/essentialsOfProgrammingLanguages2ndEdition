@@ -8,7 +8,7 @@ have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §4.2 F1
 **Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`; after
 `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md` (which takes §4.2.8) and
-`tasks/fix-the-defects-that-give-wrong-answers.md`.
+`tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`.
 
 ## BLUF
 

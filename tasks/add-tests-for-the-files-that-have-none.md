@@ -35,7 +35,7 @@ are the first tests. `8-5.scm` has `run` and `test-all` (ten programs, pretty-pr
    repository's beside the harness, not in the harness). Cover each procedure of the inventory's table,
    with an empty input, a one-element input and a nested one where the procedure recurses.
 2. **`2-3-3.scm`:** loaded after `2-3-2.scm`, with tests of `apply-env` on its datatype.
-3. **`2-3-4.scm`:** depends on what `tasks/fix-the-defects-that-give-wrong-answers.md` decides (split in
+3. **`2-3-4.scm`:** depends on what `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md` decides (split in
    three, or left whole); test each representation that task leaves usable.
 4. **`2-4.scm` and `2-unify.scm`:** the queue's four selectors through a sequence of operations; unification
    of terms that unify, that clash, and that fail the occurs check.
