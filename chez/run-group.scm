@@ -14,6 +14,9 @@
 
 (load "chez/init.scm")
 (load (string-append eopl-tree:tests-folder "all-tests.scm"))
+;; The groups this repository adds; the authors' tree has none.
+(if (not (string=? eopl-tree:tests-folder ""))
+    (load (string-append eopl-tree:tests-folder "added-groups.scm")))
 
 (define run-group:load-prefix "load:")
 

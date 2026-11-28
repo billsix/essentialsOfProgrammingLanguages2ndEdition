@@ -57,17 +57,20 @@
   (lambda ()
     (set! all-tests '())))
 
-;; replace test of the same name, otherwise add to end:
+;; replace the test of the same name in the same group, otherwise add
+;; to end.  Two groups may each have a test of a given name.
 
 (define add-to-all-tests!
   (lambda (the-test)
-    (let ((name (test->name the-test)))
+    (let ((name (test->name the-test))
+          (group (test->group the-test)))
       (set! all-tests
         (let loop ((tests all-tests))
           (cond 
             ((null? tests)
              (list the-test)) 
-            ((eqv? (test->name (car tests)) name)
+            ((and (eqv? (test->name (car tests)) name)
+                  (eqv? (test->group (car tests)) group))
              (cons the-test (cdr tests)))
             (else (cons (car tests) (loop (cdr tests))))))))))
 
@@ -146,12 +149,42 @@
         (eopl:printf "no bugs found~%")
         (eopl:printf "incorrect answers on tests: ~a~%" bugs)))))
 
-;; handy to have:
+;; handy to have: run the experiment on the program of the test of
+;; this name.  A name that two groups use is ambiguous here; say which
+;; with run-test-in-group.
 (define run-test
   (lambda (experiment name)
-      (experiment
-        (test->program
-          (assq-test-list name all-tests)))))
+    (let ((found (tests-named name)))
+      (cond
+        ((null? found)
+         (eopl:error 'run-test "No test is named ~s" name))
+        ((null? (cdr found))
+         (experiment (test->program (car found))))
+        (else
+          (eopl:error 'run-test
+            "Tests named ~s are in groups ~s; use (run-test-in-group experiment group name)"
+            name (map test->group found)))))))
+
+(define run-test-in-group
+  (lambda (experiment group name)
+    (let loop ((found (tests-named name)))
+      (cond
+        ((null? found)
+         (eopl:error 'run-test-in-group
+           "No test is named ~s in group ~s" name group))
+        ((eqv? (test->group (car found)) group)
+         (experiment (test->program (car found))))
+        (else (loop (cdr found)))))))
+
+;; the tests of this name, in the order they were added
+(define tests-named
+  (lambda (name)
+    (let loop ((tests all-tests))
+      (cond
+        ((null? tests) '())
+        ((eqv? (test->name (car tests)) name)
+         (cons (car tests) (loop (cdr tests))))
+        (else (loop (cdr tests)))))))
 
 ;; also handy to have:  checks to see if two list structures differ
 ;; only up to gensyms.  Builds a table to make sure the renaming is
@@ -168,6 +201,12 @@
           ((and (null? rep1) (null? rep2)) #t)
           ((and (number? rep1) (number? rep2))
            (= rep1 rep2))
+          ((and (boolean? rep1) (boolean? rep2))
+           (eq? rep1 rep2))
+          ((and (string? rep1) (string? rep2))
+           (string=? rep1 rep2))
+          ((and (char? rep1) (char? rep2))
+           (char=? rep1 rep2))
           ((and (symbol? rep1) (symbol? rep2))
            (if (analyze-symbols rep1 rep2)
              (let ((assoc1 (assoc rep1 table1))
@@ -198,7 +237,16 @@
 ;; returns #t iff sym1 and sym2 differ up to a numeric tail.
 ;; this also allows foo to match foo8 (which is ok, and used in 4-3.scm).
 
+;; a symbol that is all digits has no root to share, so it matches
+;; only itself.
 (define analyze-symbols
+  (lambda (sym1 sym2)
+    (if (or (list-of-digits? (symbol->list sym1))
+            (list-of-digits? (symbol->list sym2)))
+      (eqv? sym1 sym2)
+      (analyze-symbols-with-roots sym1 sym2))))
+
+(define analyze-symbols-with-roots
   (lambda (sym1 sym2)
     (let loop ((lst1 (symbol->list sym1))
                (lst2 (symbol->list sym2)))

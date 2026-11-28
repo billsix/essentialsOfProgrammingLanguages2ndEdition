@@ -9,8 +9,9 @@ test gate, and before porting to another Scheme system: the three problems below
 
 With `chez/init.scm`, every file of the book loads and every test passes, in the copy (`src/`, `tests/`)
 and in `upstream/` alike (the environment variable `EOPL_TREE` chooses, as the top of `chez/init.scm`
-describes): 820 tests in 27 groups of the book's harness, the examples of section 7.6, and the nine files the
-authors' driver does not cover. Nothing in `upstream/` is changed.
+describes): the groups of the book's harness, the examples of section 7.6, and the nine files the authors'
+driver does not cover (820 test lines in `upstream/`; the copy stores the tests `upstream/` loses and has
+more). Nothing in `upstream/` is changed.
 
 ## 1. Names the book defines that Chez now binds: the one real obstacle
 
@@ -58,13 +59,16 @@ pretty-printers itself, so that the loads can come from either tree. Two things 
 `do-all-tests` in `upstream/all-tests.scm` prints "no bugs found" as its last line whatever happened, so
 `entrypoint/test.sh` does not call it. It runs each group in a process of its own (`chez/run-group.scm`)
 and reads the harness's lines: "test: " begins a test, "incorrect" on a line of its own marks a wrong
-answer. The kinds of group, and what passing means for each, are in the header of `entrypoint/test.sh`.
+answer; "correct" or "incorrect" on a line of its own ends a test whose answer was compared, and "test
+skipped" one the suite marks not to run. A harness group in which nothing was compared fails. The kinds of
+group, and what passing means for each, are in the header of `entrypoint/test.sh`. Recorded output is kept
+per tree, in `expected-output/copy/` and `expected-output/upstream/`.
 
 Four things about the book's files that shape the gate:
 
 - **`7-6.scm`** (logic programming) has a `run-all` that prints the answers of its examples; the harness is
   not involved and the book supplies nothing to compare them with. The gate compares the output with a
-  recorded copy, `expected-output/test7-6.txt`, made from Chez's run on 2026-11-28 (Gambit prints the same). It guards against a
+  recorded copy, `expected-output/copy/test7-6.txt`, made from Chez's run on 2026-11-28 (Gambit prints the same). It guards against a
   change, and gives a second Scheme system something to agree with; it does not prove the answers right.
 - **`8-5.scm`** is not in `all-tests.scm` and has no `cps` or `cps-all`; its entries are `run` and
   `test-all`. Its banner calls it "eight-4.scm". The gate only loads it.

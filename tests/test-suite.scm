@@ -1581,7 +1581,7 @@ proc(f) let foo = proc(foo,ls)
      (let ((k1 (lambda (v2) (g v2 (lambda (v1) (k v1 k1))))))
        (let ((g 3)) (f g x k1)))))
 
-(add-test! 'lang8-4 'cps-8 "(even
+(add-test! 'lang8-4 'cps-8-letrec "(even
   letrec
     even(x) = if zero?(x) then 1 else (odd sub1(x))
     odd(x)  = if zero?(x) then 0 else (even sub1(x))

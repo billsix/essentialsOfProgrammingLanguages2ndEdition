@@ -14,16 +14,15 @@
 (define cps-all
   (lambda ()
     (run-experiment cps use-execution-outcome
-      '(lang8-4) all-tests)))
+      '(lang8-4danvy) all-tests)))
 
 (define cps-one
   (lambda (test-name)
     (run-test cps test-name)))
 
-; check only for completion, sorry
-(define equal-external-reps?
-  (lambda (x y)                         
-    #t))
+; the answers of group lang8-4danvy are this converter's terms, so
+; compare up to the numbering of generated names.
+(define equal-external-reps? equal-up-to-gensyms?) ; defined in test-harness.scm
 
 ;;;;;;;;;;;;;;;; grammatical specification ;;;;;;;;;;;;;;;;
 

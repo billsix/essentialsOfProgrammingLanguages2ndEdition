@@ -57,6 +57,9 @@
 (load "define-datatype.scm")
 (load (string-append eopl-tree:tests-folder "test-harness.scm"))
 (load (string-append eopl-tree:tests-folder "test-suite.scm"))
+;; The tests this repository adds; the authors' tree has none.
+(if (not (string=? eopl-tree:tests-folder ""))
+    (load (string-append eopl-tree:tests-folder "added-tests.scm")))
 
 ;;; 3. Batch behaviour, as in chez/init.scm: record every wrong answer and go
 ;;; on, and make an eopl:error raised outside a test a Gambit error.

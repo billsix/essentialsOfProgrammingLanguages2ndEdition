@@ -14,7 +14,7 @@ Press, 2001), kept to run and study.
 
 ```sh
 make image      # [HOST] build the image: Fedora 45 with every Scheme system it packages (2.5 GB)
-make test       # [HOST] run all of the book's code under Chez Scheme and Gambit: 820 tests each, plus the files without tests
+make test       # [HOST] run all of the book's code under Chez Scheme and Gambit; the last line per system gives the counts
 make scheme     # [HOST] a Chez Scheme prompt with the book's infrastructure loaded
 make gambit     # [HOST] the same with Gambit Scheme
 make shell      # [HOST] a bash prompt in the container, repository mounted

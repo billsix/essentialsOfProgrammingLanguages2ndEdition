@@ -33,9 +33,11 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
   `make versions`.
 
 **`make test` is the gate.** It runs the copy (`src/`, `tests/`) under Chez Scheme and then under Gambit Scheme,
-each group in a process of its own: the 27 groups of the book's test harness (820 tests), the examples of
-section 7.6 against their recorded output, and a plain load of the nine files that have no tests. Both systems
-pass as of 2026-11-28. What Chez 10 needed, and how the gate reads results:
+each group in a process of its own: the groups of the book's test harness, two groups judged by their
+recorded output (`test7-6`, `test3-9`; `expected-output/copy/`), this repository's own checks
+(`tests/added-groups.scm`), and a plain load of the nine files that have no tests. Its last line per system
+gives the counts: 896 tests in 38 groups, 810 compared and 86 skipped, as of 2026-11-28. Both systems
+pass. What Chez 10 needed, and how the gate reads results:
 `tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`.
 
 `make test-upstream` runs the same gate on `upstream/` (the init files choose the tree from the
@@ -96,9 +98,10 @@ The copy has the same files under the same names, split over `src/` and `tests/`
 - **Not in the README:** `2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first; `8-5.scm` is not in
   `all-tests.scm` and has no tests (its entries are `run` and `test-all`, not `cps`); the chapter 1 and 2
   files have no tests; `7-6.scm` prints its examples' answers without checking them.
-- **What "820 tests" counts:** the "test:" lines the harness prints. `test-suite.scm` writes 162 tests,
-  147 survive loading (a later test replaces an earlier one of the same name), and each runs under every
-  chapter file whose language includes it; 86 of the 820 lines are tests marked not to run.
+- **What the gate's "tests" counts:** the "test:" lines the harness prints. `test-suite.scm` writes 162
+  tests, and each runs under every chapter file whose language includes it; "skipped" are tests marked not
+  to run. In `upstream/` only 147 of the 162 survive loading (a later test replaces an earlier one of the
+  same name), which is why `make test-upstream` reports 820 where the copy has more.
 
 ## Scheme system
 

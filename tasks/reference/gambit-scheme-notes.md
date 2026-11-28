@@ -9,7 +9,7 @@ the book's files themselves need.
 
 With `gambit/init.scm`, every file of the book loads and every test passes under `gsi`: the same 37 groups
 and 820 tests as under Chez Scheme, and the output of section 7.6's examples is byte-for-byte the one
-recorded from Chez (`expected-output/test7-6.txt`). No group needed an exception. Nothing in `upstream/` is
+recorded from Chez (`expected-output/copy/test7-6.txt`). No group needed an exception. Nothing in `upstream/` is
 changed.
 
 ## 1. A macro does not outlive the file that defines it: the one obstacle

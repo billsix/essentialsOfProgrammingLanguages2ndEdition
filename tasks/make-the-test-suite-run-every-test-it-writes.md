@@ -1,70 +1,70 @@
 # Make the test suite run every test it writes, and compare every answer
 
-**Status:** proposed — needs go-ahead
-**Priority:** 3
-**Difficulty:** 4
+**Done:** 2026-11-28
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §2.3, §4.2, §5.1, §6.1, §6.2, §6.3, §6.4 F1, F4
-**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md` (the edits are to `tests/` and
-`src/`, which that task creates).
+**Followed:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`.
 
-## BLUF
+## Why
 
-The book's test harness drops 15 of its 162 tests before any run, two of its groups cannot fail on a wrong
-answer, and its comparison for generated names calls two equal booleans different. Fix those in the copy
-(`tests/test-harness.scm`, `tests/test-suite.scm`, and the two chapter files whose comparison is at fault),
-and make the gate report how many tests were compared and how many skipped. Done means all 162 written
-tests are stored, every stored test that is not marked `dontrun` has its answer compared with something
-that can differ, the gate prints compared and skipped counts per group, and both systems pass, or each new
-failure is written down as a finding for the maintainer.
+The review of 2026-11-28 found that the book's test harness dropped 15 of its 162 tests before any run,
+that two groups could not fail on a wrong answer, and that the comparison used for generated names called
+two equal booleans different. "820 tests pass" meant 734 compared answers, some of them compared with
+nothing.
 
-## Context
+## What was done, in order
 
-**Read first:** `tasks/reference/upstream-infrastructure.md` ("`test-harness.scm` and `test-suite.scm`");
-the record's §6. Do this task before the two that fix defects: they add tests, and those tests should go
-into a harness that keeps them.
+1. **A test is keyed on its group and its name** (`add-to-all-tests!` in `tests/test-harness.scm`). The two
+   `lang8-4` tests both named `cps-8` are different programs, so the second became `cps-8-letrec`. All 162
+   tests are stored. `run-test` now refuses a name two groups use and names the groups;
+   `run-test-in-group` takes the group.
+2. **The 15 recovered tests ran for the first time here, and all pass** under both systems, in every
+   chapter file that includes them: the nine inheritance and self tests of chapter 5 against its four
+   implementations, the five typed tests of chapter 6, and the second `cps-8`. The gate's count of test
+   lines went from 820 to 874 with no wrong answer, so the step raised no new finding.
+3. **`equal-up-to-gensyms?`** compares booleans, strings and characters, and a symbol made only of digits
+   matches itself alone. The four files that compare with it (`4-3.scm`, `4-4.scm`, `8-4.scm`,
+   `8-5set.scm`) still pass.
+4. **`8-4danvy.scm` has a real comparison.** Its nine answers were first compared, up to generated names,
+   with those of group `lang8-4`: all nine differed, because the one-pass converter builds a different
+   term for the same program (it names each continuation with a `let` and wraps a continuation variable in
+   a `lambda`). So it got a group of its own, `lang8-4danvy` in the new `tests/added-tests.scm`: the same
+   nine programs with the converter's own terms as answers. The agent read each term against its program
+   and found each a correct conversion before recording it. The numbering of generated names differs
+   between Chez Scheme and Gambit; the comparison up to generated names absorbs that.
+5. **`test3-9` is judged by recorded output**, `expected-output/copy/test3-9.txt`, the same under both
+   systems. `src/3-9.scm` was left alone: making `run` return what was printed would have changed the
+   book's interpreter for the sake of the test, and the gate already had the recorded-output mechanism.
+6. **Expected errors:** the mechanism is unchanged (any `eopl:error` satisfies an expected `error`). The
+   gate now counts such tests per group and in total, so the weaker answers are visible. A check of which
+   error was left out of this task.
+7. **`entrypoint/test.sh`** prints, per group and in total, the tests started, the answers compared, the
+   tests skipped and the tests that expect only an error, and fails a harness group in which nothing was
+   compared. Recorded output moved to a folder per tree (`expected-output/copy/`,
+   `expected-output/upstream/`), since the copy's changes can change what a group prints.
+8. **A form for tests that are Scheme expressions**, `check` in the new `tests/check.scm`, with group
+   procedures in `tests/added-groups.scm`. The harness changes of steps 1 and 3 needed tests, and the
+   harness only runs programs of the book's languages. `tests/check-harness.scm` has 22 checks, in the
+   gate as the group `check-harness`.
 
-**What is wrong, by the record's section** (line numbers are `upstream/`'s, equal to the copy's until it
-is edited):
+## Proof that the changes do something
 
-- **§6.1** `test-harness.scm:70` keys a test on its name alone, so a later test of the same name replaces
-  the earlier one whatever its group. 147 of 162 survive. Group `oop` keeps 8 of 17: nine chapter 5 tests,
-  mostly inheritance, lose to same-named `lang6` tests and never run against the four chapter 5 files.
-  `lang6` loses five typed tests; `cps-8` of `lang8-4` is written twice.
-- **§6.2** `8-4danvy.scm:24-26` defines the comparison as a constant `#t`.
-- **§6.3** `run` in `3-9.scm` returns `#t` whatever the program printed, and its five tests expect `#t`.
-- **§4.2.8** `test-harness.scm:167-195`: `(equal-up-to-gensyms? #t #t)` is `#f`; two equal strings differ;
-  any two all-digit symbols are equal. `4-3.scm`, `4-4.scm`, `8-4.scm` and `8-5set.scm` compare with it.
-- **§6.4** an expected `error` passes on any `eopl:error`, a parse error included.
-- **§5.1** `entrypoint/test.sh` passes a harness group that printed a "test:" line and no "incorrect", so a
-  group whose every test was skipped would pass.
-- **§2.3** "820 tests" counts "test:" lines; 86 are skipped and 734 compared.
+- `tests/check-harness.scm` against the authors' harness (the edited file set aside for one run): six
+  checks failed and the run then stopped in `list-ref`, where the old `run-test` met an unknown name.
+  Against the edited harness all 22 pass.
+- `8-4danvy.scm` with `cps` replaced by a procedure returning a wrong term: nine of nine "incorrect"
+  (before the change: nine "correct").
+- `test3-9` with one program's `+` changed to `-`: its output differs from the recorded file at the
+  printed value.
 
-## Plan
+## Result
 
-1. **Key a test on group and name.** After the change, loading the suite stores 162 tests (161 if the two
-   `cps-8` forms are the same test; read them and decide, renaming the second if they differ). `run-test`,
-   which looks a test up by name alone, needs the group too or must report an ambiguous name.
-2. **Run the gate and read what the 15 recovered tests do.** They have never run here. A recovered test
-   that fails is a new finding about the authors' code: record it in this task, tell the maintainer, and
-   leave the fix to `tasks/fix-the-defects-that-give-wrong-answers.md` unless it is a one-line matter.
-3. **`equal-up-to-gensyms?`:** equal booleans and strings compare equal; two symbols match as generated
-   names only when both have the shape of one. Check the four files that use it still pass.
-4. **`8-4danvy.scm`:** compare the converted program with the expected one up to generated names. If the
-   one-pass converter's output legitimately differs in shape from `8-4.scm`'s (which the shared `lang8-4`
-   answers describe), record expected output for this file instead, as `test7-6` has.
-5. **`3-9.scm`:** capture what each of the five programs prints and compare it with recorded output.
-6. **Expected errors:** leave the mechanism; add to the report of each group the number of tests whose
-   expected outcome was `error`, so a reader can see how many answers are of that weaker kind. A tighter
-   check (which error) is not in this task.
-7. **`entrypoint/test.sh`:** per group and in total, print compared and skipped counts next to the count of
-   "test:" lines; fail a harness group in which nothing was compared.
-8. **Documents:** an entry per change in `tasks/reference/changes-from-upstream.md`; the new counts in
-   `CLAUDE.md` and `README.md` (both say 820 today); the two gotchas in
-   `tasks/reference/upstream-infrastructure.md` reworded to say they are true of `upstream/` and fixed in
-   the copy.
+`make test`, each system: 896 tests in 38 groups, 810 compared (97 of them expect only an error), 86
+skipped, none incorrect. `make test-upstream`: 820 tests in 37 groups, 734 compared, 86 skipped, as before.
 
-## Open questions
+## Where the detail is
 
-None before the go-ahead. Step 2 may raise some.
+Every change to a copied file is in `tasks/reference/changes-from-upstream.md`. What this repository adds
+in `tests/` and how to use it is in `tasks/reference/upstream-infrastructure.md` ("What this repository
+adds in `tests/`").

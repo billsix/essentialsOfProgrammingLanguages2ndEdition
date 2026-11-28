@@ -39,8 +39,9 @@ is in `tasks/reference/changes-from-upstream.md`.
 
 Per defect: the test first (expected outcome `error` where the fix is a caught error; recorded output where
 the fix is an answer, as for §4.2.1), then the fix, then the gate under both systems, then the entry in the
-differences document. §4.2.1 changes the output of `7-6.scm` only if a name changes; if it does, the copy
-gets its own recorded output and `expected-output/test7-6.txt` stays for `make test-upstream`.
+differences document. §4.2.1 changes the output of `7-6.scm` only if a name changes; if it does, record the
+copy's output anew in `expected-output/copy/test7-6.txt` (`expected-output/upstream/test7-6.txt` stays for
+`make test-upstream`).
 
 ## Decisions
 
