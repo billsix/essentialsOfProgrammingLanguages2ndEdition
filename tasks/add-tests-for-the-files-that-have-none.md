@@ -1,52 +1,54 @@
 # Add tests for the chapter files that have none
 
-**Status:** proposed — needs go-ahead
-**Priority:** 4
-**Difficulty:** 3
+**Done:** 2026-11-28
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §2.2, §5.2, §6.5 F3, F4
-**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`; after
-`tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`.
+**Followed:** `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md` and
+`tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`.
 
-## BLUF
+## Why
 
-Nine files are in the gate only as "loads without an error": the eight of chapters 1 and 2, and `8-5.scm`.
-One of them, `2-3-3.scm`, loads and cannot run, because the gate does not load `2-3-2.scm` before it. Give
-each of the nine tests that call what it defines and compare the answers, in `tests/`. Done means the gate
-has no `load:` group left, every procedure the inventory lists for those files is called by at least one
-test, and both systems pass.
+Nine files were in the gate only as "loads without an error": the eight of chapters 1 and 2, and
+`8-5.scm`. One of them, `2-3-3.scm`, loaded and could not run, because the gate did not load `2-3-2.scm`
+before it.
 
-## Context
+## What was done
 
-**Read first:** `tasks/reference/upstream-file-inventory.md`: its first table lists what each chapter 1 and
-2 file defines and needs, and below it are 12 calls with the output Chez Scheme gave on 2026-11-28, which
-are the first tests. `8-5.scm` has `run` and `test-all` (ten programs, pretty-printed, nothing compared).
+1. **Chapters 1 and 2: 74 checks in four files**, written with `check` (`tests/check.scm`, from the
+   test-suite task), each group in a process of its own:
+   - `tests/check-1.scm` (28): every procedure of `1.scm`, each with an empty or smallest input and a
+     nested one, and `nth-elt` past the end of its list.
+   - `tests/check-2-2.scm` (14): `2-2-1.scm` (`leaf-sum`, the predicates, constructors refusing a bad
+     field) and `2-2-2.scm` (`parse-expression`, `unparse-expression`, `occurs-free?`).
+   - `tests/check-2-3.scm` (16): the same five lookups against `2-3-2.scm`'s environments and against
+     `2-3-3.scm`'s, the latter loaded after `2-3-2.scm`; `list-find-position` and `list-index`.
+   - `tests/check-2-4.scm` (16): the queue of `2-4.scm` through a sequence of operations, and
+     `2-unify.scm`: terms that unify, constants that clash, lengths that differ, the occurs check.
+   - `2-3-4.scm`'s three files already had `tests/check-2-3-4.scm`, from the wrong-answers task.
+2. **The expected values were worked out from the definitions before the first run**, and all 74 matched
+   on that run under Chez Scheme, then under Gambit. So the chapter 1 and 2 files had no defect that these
+   checks reach.
+3. **`8-5.scm`: 16 checks in `tests/check-8-5.scm`.**
+   - Nine reuse the book's own tests: the file's language includes that of section 8.4, so it must convert
+     each program of group `lang8-4` to that group's answer, up to generated names. It does.
+   - Five of `throw`, with the programs of the wrong-answers task. Its answers could not be shared with
+     `8-5print.scm`'s: that file restarts its numbering per program and so reuses the name `k1` inside a
+     term, while `8-5.scm` numbers across programs; a comparison up to generated names rightly refuses to
+     match one name against two. The answers here use distinct names.
+   - Two for the file's own examples with `letcc` (`pgm4`, `pgm10`). The agent read each converted term
+     against its program before recording it; the reasoning is in a comment above each.
+   - `check-up-to-gensyms` was added to `tests/check.scm` for these.
+4. **The gate** lists the copy's groups and the authors' tree's separately. The copy has no `load:` group
+   left; `make test-upstream` keeps its nine, since `upstream/` has no checks to run.
 
-**What the gate does today:** `entrypoint/test.sh` runs `load:1.scm`, `load:2-2-1.scm`, `load:2-2-2.scm`,
-`load:2-3-2.scm`, `load:2-3-3.scm`, `load:2-4.scm`, `load:2-unify.scm` and
-`load:8-5.scm`, each passing when the load ends without an error.
+## Not covered
 
-## Plan
+`variable` in `2-unify.scm`, which calls `gensym` (not in R5RS) and which nothing in the file uses. The
+ten programs of `8-5.scm`'s own `test-all` are covered by content (nine are the `lang8-4` programs, the
+tenth is `pgm4`); `test-all` itself, which only prints, is not called.
 
-1. **Chapters 1 and 2:** a test file per chapter file under `tests/`, written with the book's harness
-   where a value is compared (`add-test!` takes a program string for a language, so these need a small
-   form of their own that takes a Scheme expression and its expected value; put it in a file of this
-   repository's beside the harness, not in the harness). Cover each procedure of the inventory's table,
-   with an empty input, a one-element input and a nested one where the procedure recurses.
-2. **`2-3-3.scm`:** loaded after `2-3-2.scm`, with tests of `apply-env` on its datatype.
-3. **`2-3-4.scm`:** depends on what `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md` decides (split in
-   three, or left whole); test each representation that task leaves usable.
-4. **`2-4.scm` and `2-unify.scm`:** the queue's four selectors through a sequence of operations; unification
-   of terms that unify, that clash, and that fail the occurs check.
-5. **`8-5.scm`:** its ten `test-all` programs against recorded output compared up to generated names, plus
-   a `letcc`/`throw` program once the `throw` fix is in.
-6. **Gate:** replace the nine `load:` groups with the new test groups; the `load:` kind can go from
-   `entrypoint/test.sh` and the two `run-group.scm` files if nothing uses it.
-7. **Documents:** `CLAUDE.md` and `README.md` (the gate's description and counts),
-   `tasks/reference/chez-scheme-notes.md` (how the gate reads results),
-   `tasks/reference/upstream-file-inventory.md` (the gate-group column).
+## Result
 
-## Open questions
-
-None.
+`make test`, each system: 1051 tests in 37 groups, 965 compared, 86 skipped, none incorrect.
+`make test-upstream`: unchanged.

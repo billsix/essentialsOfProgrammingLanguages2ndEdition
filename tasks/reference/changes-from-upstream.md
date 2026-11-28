@@ -111,6 +111,12 @@ the original does; the third needs nothing. (§4.1.5; decided by William Emeriso
 - **`tests/check-fresh-type.scm`**: three checks that abstract types keep apart, run after `4-3.scm` and
   again after `4-4.scm`.
 - **`tests/check-2-3-4.scm`**: 15 checks of the three environment representations.
+- **`tests/check-1.scm`, `tests/check-2-2.scm`, `tests/check-2-3.scm`, `tests/check-2-4.scm`**: 74 checks
+  of the chapter 1 and 2 files, which the book's suite does not test. The expected values were worked out
+  from the definitions, not copied from a run.
+- **`tests/check-8-5.scm`**: 16 checks of `8-5.scm`, which the book's driver leaves out: the nine programs
+  of group `lang8-4` against that group's own answers, five of `throw`, and the two examples with `letcc`
+  in the file itself.
 - **In `tests/added-tests.scm`:** two tests of the scanner in group `lang3-5`, one of the method call in
   group `lang6`, and five of `throw` in group `lang8-5print`.
 

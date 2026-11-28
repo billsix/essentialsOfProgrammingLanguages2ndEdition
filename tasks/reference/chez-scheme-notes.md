@@ -71,13 +71,17 @@ Four things about the book's files that shape the gate:
   recorded copy, `expected-output/copy/test7-6.txt`, made from Chez's run on 2026-11-28 (Gambit prints the same). It guards against a
   change, and gives a second Scheme system something to agree with; it does not prove the answers right.
 - **`8-5.scm`** is not in `all-tests.scm` and has no `cps` or `cps-all`; its entries are `run` and
-  `test-all`. Its banner calls it "eight-4.scm". The gate only loads it.
+  `test-all`. Its banner calls it "eight-4.scm". `make test-upstream` only loads it; the copy's gate
+  has checks of it (`tests/check-8-5.scm`).
 - **`2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first**, for its `list-find-position`:
   `2-3-3.scm`'s `apply-env` calls it, and `2-3-4.scm` binds `rib-find-position` to it. `upstream/README`
   lists the load groups of chapters 3, 5 and 6 and does not mention this one. The gate loads `2-3-4.scm`
-  after `2-3-2.scm` (in the copy, where that file is three, the group `check-2-3-4` loads and uses each). It loads `2-3-3.scm` alone, which passes because loading calls nothing; a call of
-  `apply-env` would fail (`tasks/add-tests-for-the-files-that-have-none.md` puts that right).
-- **The chapter 1 and 2 files have no tests** in `test-suite.scm`; the gate only loads them.
+  after `2-3-2.scm`, and `2-3-3.scm` alone, which passes because loading calls nothing though a call of
+  `apply-env` would fail. That is how `make test-upstream` still runs them. The copy's gate loads each
+  after `2-3-2.scm` and uses it (`tests/check-2-3.scm`, and `tests/check-2-3-4.scm` for the three files
+  the copy has in place of `2-3-4.scm`).
+- **The chapter 1 and 2 files have no tests** in `test-suite.scm`. `make test-upstream` only loads
+  them; the copy's gate has checks of each (`tests/check-1.scm`, `tests/check-2-*.scm`).
 
 ## Not a problem, though expected to be
 

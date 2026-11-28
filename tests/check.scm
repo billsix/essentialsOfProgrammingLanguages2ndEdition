@@ -8,26 +8,37 @@
 ;;; line of its own), so the same report counts both kinds.
 ;;;
 ;;;     (check 'name expected (lambda () expression))
+;;;     (check-up-to-gensyms 'name expected (lambda () expression))
 ;;;
 ;;; The expression is in a procedure so that an error it reports through
 ;;; eopl:error is caught, as the harness catches one: the actual value is then
-;;; the symbol error. Values are compared with equal?.
+;;; the symbol error. check compares values with equal?; check-up-to-gensyms
+;;; with the harness's equal-up-to-gensyms?, for a value that holds generated
+;;; names.
 
 (define check:failed '())
 
-(define check
-  (lambda (name expected thunk)
+(define check:compare
+  (lambda (same? name expected thunk)
     (eopl:printf "test: ~a~%" name)
     (let ((actual
             (safely-run-experiment-on-program
               (lambda (ignored) (thunk)) #f 'error)))
       (eopl:printf "correct outcome: ~s~%" expected)
       (eopl:printf "actual outcome:  ~s~%" actual)
-      (if (equal? actual expected)
+      (if (same? actual expected)
           (eopl:printf "correct~%~%")
           (begin
             (eopl:printf "incorrect~%~%")
             (set! check:failed (cons name check:failed)))))))
+
+(define check
+  (lambda (name expected thunk)
+    (check:compare equal? name expected thunk)))
+
+(define check-up-to-gensyms
+  (lambda (name expected thunk)
+    (check:compare equal-up-to-gensyms? name expected thunk)))
 
 ;; The last line of a group of checks, in the harness's words.
 (define check:report

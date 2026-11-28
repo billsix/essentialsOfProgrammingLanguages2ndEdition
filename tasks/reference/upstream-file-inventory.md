@@ -10,7 +10,10 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 > files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
 > procedure name, not by these line numbers.
 
-## Chapters 1 and 2: definitions, no language, no tests
+## Chapters 1 and 2: definitions, no language, no tests of the authors'
+
+The copy's gate checks them in the groups `check-1`, `check-2-2`, `check-2-3`, `check-2-3-4` and
+`check-2-4` (`tests/check-*.scm`, which also show how each procedure is called).
 
 | File | Holds | Needs first |
 |---|---|---|
@@ -68,7 +71,7 @@ named) to run its tests.
 | `7-6.scm` | logic programming: unification, rules, backtracking | nothing | `(test)`, `(test1)`, `(test2)`; `(run-all)` prints all three | `test7-6` (recorded output) |
 | `8-4.scm` | conversion to continuation-passing style | nothing | `(cps "(f (g x))")`; `(cps-all)` | `test8-4` |
 | `8-4danvy.scm` | the same in one pass | nothing | `(cps "…")` | `test8-4danvy` |
-| `8-5.scm` | the `8-4` converter plus `letcc` and `throw` | nothing | `(run "(f (g x))")`; `(test-all)` pretty-prints ten programs | `load:8-5.scm` (loaded only) |
+| `8-5.scm` | the `8-4` converter plus `letcc` and `throw` | nothing | `(run "(f (g x))")`; `(test-all)` pretty-prints ten programs | `check-8-5` in the copy; loaded only in `upstream/` |
 | `8-5print.scm` | adds `print`, `letcc`, `throw` | nothing | `(cps "…")` | `test8-5print` |
 | `8-5set.scm` | adds `set` | nothing | `(cps "…")`, `(run "…")` | `test8-5set` |
 

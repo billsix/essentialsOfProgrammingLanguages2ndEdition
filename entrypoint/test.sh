@@ -30,10 +30,11 @@
 #               wrote, as Scheme expressions (tests/check.scm). They print the
 #               harness's lines and are judged like a test... group. The
 #               copy only.
-#   load:FILE   a file all-tests.scm does not cover (chapters 1 and 2, and
-#               8-5.scm, whose entries run and test-all compare nothing). It
-#               passes when it loads without an error. 2-3-4.scm is loaded
-#               after 2-3-2.scm, whose list-find-position it uses.
+#   load:FILE   in the authors' tree, a file all-tests.scm does not cover
+#               (chapters 1 and 2, and 8-5.scm, whose entries run and test-all
+#               compare nothing). It passes when it loads without an error.
+#               2-3-4.scm is loaded after 2-3-2.scm, whose list-find-position
+#               it uses. The copy has check... groups for these files.
 #
 # The report has one line per group. "tests" counts the tests the harness
 # started; "compared" those whose answer it compared with the expected one;
@@ -61,30 +62,32 @@ case "$system" in
         ;;
 esac
 
-# The groups of all-tests.scm's do-all-tests, in its order, with the files it
-# leaves out.
-# 2-3-4.scm exists in upstream/ only: the copy has it as three files, which the
-# group check-2-3-4 loads and uses.
-if [ "${EOPL_TREE:-copy}" = upstream ]; then
-    load_2_3_4=(load:2-3-2.scm,2-3-4.scm)
-else
-    load_2_3_4=()
-fi
-groups=(
-    load:1.scm
-    load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm "${load_2_3_4[@]}" load:2-4.scm
-    load:2-unify.scm
+# The groups of all-tests.scm's do-all-tests, in its order. The files it leaves
+# out (chapters 1 and 2, 8-5.scm) are only loaded in the authors' tree; the copy
+# has checks of them, with the other groups of tests/added-groups.scm.
+harness_groups=(
     test3-5 test3-6-1 test3-6-2 test3-6-3 test3-7 test3-8-1 test3-8-2 test3-8-3 test3-9
     test4-2 test4-3 test4-4
     test5-1 test5-2 test5-3 test5-4
     test6
     test7-1 test7-2a test7-2b test7-3 test7-4 test7-5 test7-6
     test8-4 test8-4danvy test8-5print test8-5set
-    load:8-5.scm
 )
-# The copy has groups of this repository's own (tests/added-groups.scm).
-if [ "${EOPL_TREE:-copy}" != upstream ]; then
-    groups+=(check-harness check-2-3-4 check-fresh-type-4-3 check-fresh-type-4-4)
+if [ "${EOPL_TREE:-copy}" = upstream ]; then
+    groups=(
+        load:1.scm
+        load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm load:2-3-2.scm,2-3-4.scm load:2-4.scm
+        load:2-unify.scm
+        "${harness_groups[@]}"
+        load:8-5.scm
+    )
+else
+    groups=(
+        check-harness
+        check-1 check-2-2 check-2-3 check-2-3-4 check-2-4
+        "${harness_groups[@]}"
+        check-fresh-type-4-3 check-fresh-type-4-4 check-8-5
+    )
 fi
 # Recorded output, per tree: the copy's changes can change what a group prints.
 if [ "${EOPL_TREE:-copy}" = upstream ]; then
