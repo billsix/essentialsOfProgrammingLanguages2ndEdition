@@ -275,15 +275,24 @@
             bodies result-texps)
           (type-of-expression lettype-body tenv-for-body))))))
 
+;; The internal name of an abstract type: the name the program gave it and
+;; a serial number.  A name that ends in a digit gets "%" in between, a
+;; character no identifier of the language holds, so that two types
+;; never share an internal name (a1 with number 1, and a with number 11).
 (define fresh-type
   (let ((counter 0))
     (lambda (s)
       (set! counter (+ counter 1))
       (atomic-type 
         (string->symbol
-          (string-append
-            (symbol->string s)
-            (number->string counter)))))))
+          (let ((name (symbol->string s)))
+            (string-append
+              name
+              (if (char-numeric?
+                    (string-ref name (- (string-length name) 1)))
+                "%"
+                "")
+              (number->string counter))))))))
 
 (define extend-tenv-with-typedef-exp
   (lambda (typename texp tenv)

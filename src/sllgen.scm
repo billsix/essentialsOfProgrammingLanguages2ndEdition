@@ -1476,9 +1476,14 @@
                (sllgen:char-stream-push-back! char new-stream))
              (set! stream new-stream)
              (if (null? buffer)
-               ;; any characters in the buffer?  If not, the stream
-               ;; must have been empty, so return the empty stream.
-               sllgen:empty-stream
+               ;; any characters in the buffer?  If not, either the
+               ;; stream was empty, so return the empty stream, or the
+               ;; next character begins no token.
+               (if (null? char)
+                 sllgen:empty-stream
+                 (sllgen:error 'scanning
+                   "~%No token begins with the character ~s on line ~s"
+                   char (sllgen:char-stream->location stream)))
                ;; otherwise, push back any unused characters into the stream
                (begin
                  (let push-back-loop ()

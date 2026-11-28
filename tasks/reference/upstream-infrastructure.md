@@ -33,8 +33,9 @@ own, placed in front.
 `sllgen:action-preference-list` (line 1251: strings, then symbols, then numbers, then skip), so a keyword
 beats an identifier of the same length. A token is `(class datum line)`; a location is a line number only.
 
-> Gotcha: the scanner stops without an error at the first character that starts no token, and the parser
-> then sees end of input. `(run "+(1,2) @ junk ((")` gives 3. (Review §4.1.1.)
+> Gotcha, in `upstream/` only: the scanner stops without an error at the first character that starts no
+> token, and the parser then sees end of input. `(run "+(1,2) @ junk ((")` gives 3. (Review §4.1.1.) In the
+> copy it is an error: "No token begins with the character #\@ on line 1".
 
 **Grammar.** A list of `(lhs (rhs-item …) variant-name)`; the first `lhs` is the start symbol. An rhs-item
 is a string (a keyword; no field), a symbol (a non-terminal if some production has it as `lhs`, otherwise a

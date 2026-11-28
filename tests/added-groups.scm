@@ -16,3 +16,19 @@
 (define check-harness
   (lambda ()
     (added-groups:run '("../tests/check-harness.scm"))))
+
+;; Abstract types' internal names, in the two files that make them.
+(define check-fresh-type-4-3
+  (lambda ()
+    (load "4-3.scm")
+    (added-groups:run '("../tests/check-fresh-type.scm"))))
+
+(define check-fresh-type-4-4
+  (lambda ()
+    (load "4-4.scm")
+    (added-groups:run '("../tests/check-fresh-type.scm"))))
+
+;; Section 2.3.4's three representations of environments.
+(define check-2-3-4
+  (lambda ()
+    (added-groups:run '("../tests/check-2-3-4.scm"))))

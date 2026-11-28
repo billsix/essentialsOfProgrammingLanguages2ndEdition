@@ -7,8 +7,10 @@
 #
 # upstream/ holds the authors' files as imported; src/ and tests/ hold the
 # copy this repository edits. Each file of the copy is "same" as its original,
-# "changed", or "new" (no original of that name). A report, not a check: it
-# exits 0 whatever it finds. Run from anywhere; it works from the repository
+# "changed", or "new" (no original of that name); a Scheme file of upstream/
+# with no file of its name in the copy is "absent" (the authors' init files,
+# which were not copied, are left out). A report, not a check: it exits 0
+# whatever it finds. Run from anywhere; it works from the repository
 # root. tasks/reference/changes-from-upstream.md gives the reason for each
 # change.
 set -uo pipefail
@@ -35,7 +37,16 @@ for file in src/* tests/*; do
         changed+=("$file")
     fi
 done
-echo "$same same, ${#changed[@]} changed, $new new"
+absent=0
+for original in upstream/*.scm; do
+    name="$(basename "$original")"
+    case "$name" in *-init.scm) continue ;; *) ;; esac
+    if [ ! -f "src/$name" ] && [ ! -f "tests/$name" ]; then
+        printf 'absent   %s\n' "$original"
+        absent=$((absent + 1))
+    fi
+done
+echo "$same same, ${#changed[@]} changed, $new new, $absent absent"
 
 if [ "$show_diffs" -eq 1 ]; then
     for file in "${changed[@]}"; do

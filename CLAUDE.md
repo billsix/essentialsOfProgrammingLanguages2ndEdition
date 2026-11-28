@@ -36,7 +36,7 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
 each group in a process of its own: the groups of the book's test harness, two groups judged by their
 recorded output (`test7-6`, `test3-9`; `expected-output/copy/`), this repository's own checks
 (`tests/added-groups.scm`), and a plain load of the nine files that have no tests. Its last line per system
-gives the counts: 896 tests in 38 groups, 810 compared and 86 skipped, as of 2026-11-28. Both systems
+gives the counts: 961 tests in 40 groups, 875 compared and 86 skipped, as of 2026-11-28. Both systems
 pass. What Chez 10 needed, and how the gate reads results:
 `tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`.
 
@@ -45,7 +45,8 @@ environment variable `EOPL_TREE`). It is not part of `make test`: the original c
 running only when the image's Scheme systems change.
 
 **Latest review:** `tasks/review/2026/11/28/repo-review.md` (a frozen record; act on it through tasks
-that cite its sections). It found defects in the authors' code, which are recorded and not yet fixed.
+that cite its sections). It found defects in the authors' code. Those fixed in the copy so far are
+listed, with what was left alone, in `tasks/reference/changes-from-upstream.md`.
 
 **Decided 2026-11-28 (William Emerison Six <billsix@gmail.com>):** `upstream/` stays as imported, and the
 defects are fixed in the copy under `src/` and `tests/`.
@@ -95,7 +96,8 @@ The copy has the same files under the same names, split over `src/` and `tests/`
   chapter file (or group) in turn and runs that chapter's tests (`run-all`, `check-all`, `interpret-all`,
   `translate-all`, `cps-all`). Its last line, "no bugs found", is printed whatever happened, so
   this repository's gate does not use it.
-- **Not in the README:** `2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first; `8-5.scm` is not in
+- **Not in the README:** `2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first (the copy has
+  `2-3-4.scm` as three files, one per representation of environments); `8-5.scm` is not in
   `all-tests.scm` and has no tests (its entries are `run` and `test-all`, not `cps`); the chapter 1 and 2
   files have no tests; `7-6.scm` prints its examples' answers without checking them.
 - **What the gate's "tests" counts:** the "test:" lines the harness prints. `test-suite.scm` writes 162

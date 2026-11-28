@@ -164,3 +164,65 @@ proc(f) let foo = proc(foo,ls)
                           (k1 0)
                           (even (sub1 x) (lambda (v7) (k1 v7))))))))
       (odd 13 (lambda (v3) (k1 v3)))))))
+
+;;;;;;;;;;;;;;;; the scanner (sllgen.scm) ;;;;;;;;;;;;;;;;
+
+;; A character that begins no token is an error wherever it stands. In the
+;; group of section 3.5 so that every language that includes that group
+;; tries it.
+
+(add-test! 'lang3-5 'character-that-begins-no-token-after-a-program
+  "+(1,2) @ junk ((" 'error)
+
+(add-test! 'lang3-5 'character-that-begins-no-token-inside-a-program
+  "+(1, @ 2)" 'error)
+
+;;;;;;;;;;;;;;;; chapter 6, the translated method call (6-interp.scm) ;;;;;;;;;;;;;;;;
+
+;; The argument of a method call has a side effect: it must happen once,
+;; whether the program is interpreted or translated first.
+
+(add-typed-test! 'lang6 'method-argument-evaluated-once "
+class c extends object
+  field int n
+  method void initialize() set n = 0
+  method int bump() begin set n = add1(n); n end
+  method int id(int x) x
+
+let o = new c()
+in begin
+     send o id(send o bump());
+     send o bump()
+   end"
+  'int 2)
+
+;;;;;;;;;;;;;;;; section 8.5, throw (8-5print.scm) ;;;;;;;;;;;;;;;;
+
+;; throw when the value, the continuation, or both are not simple
+;; expressions: the value is computed first, then the continuation, and
+;; the continuation in force at the throw is dropped.
+
+(add-test! 'lang8-5print 'throw-simple-value-to-simple-continuation
+  "letcc j in throw 1 to j"
+  '(lambda (k1) (let ((j k1)) (j 1))))
+
+(add-test! 'lang8-5print 'throw-non-simple-value
+  "letcc j in throw (f 1) to j"
+  '(lambda (k1) (let ((j k1)) (f 1 (lambda (k1) (j k1))))))
+
+(add-test! 'lang8-5print 'throw-to-non-simple-continuation
+  "letcc j in throw 1 to (g j)"
+  '(lambda (k1) (let ((j k1)) (g j (lambda (v1) (v1 1))))))
+
+(add-test! 'lang8-5print 'throw-non-simple-value-to-non-simple-continuation
+  "letcc j in throw (f 1) to (g j)"
+  '(lambda (k1)
+     (let ((j k1))
+       (f 1 (lambda (k1) (g j (lambda (v2) (v2 k1))))))))
+
+(add-test! 'lang8-5print 'throw-inside-an-operand
+  "add1(letcc j in throw (f 1) to (g j))"
+  '(lambda (k1)
+     (let ((k1 (lambda (v1) (k1 (add1 v1)))))
+       (let ((j k1))
+         (f 1 (lambda (k2) (g j (lambda (v3) (v3 k2)))))))))

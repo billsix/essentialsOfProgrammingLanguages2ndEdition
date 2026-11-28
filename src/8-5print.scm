@@ -323,7 +323,7 @@
 
 (define cps-of-throw-exp
   (lambda (value-exp cont-exp k)
-    (if (non-simple? cont-exp)
+    (if (non-simple? value-exp)
       (cps-of-throw-non-simple-value value-exp cont-exp k)
       (cps-of-throw-simple-value     value-exp cont-exp k))))
 
@@ -333,7 +333,7 @@
       (cps-of-expression value-exp
         (proc-exp (list new-var)
           (cps-of-expression 
-            (throw-exp new-var cont-exp)
+            (throw-exp (var-exp new-var) cont-exp)
             k))))))
 
 (define cps-of-throw-simple-value
@@ -350,7 +350,7 @@
       (cps-of-expression cont-exp
         (proc-exp (list new-var)
           (cps-of-expression
-            (throw-exp value-exp new-var)
+            (throw-exp value-exp (var-exp new-var))
             k))))))
 
 ;;; **************** syntactic stuff ****************

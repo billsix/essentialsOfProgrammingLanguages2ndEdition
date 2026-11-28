@@ -1,62 +1,64 @@
 # Fix the five defects in the book's code that give wrong answers
 
-**Status:** proposed — needs go-ahead
-**Priority:** 3
-**Difficulty:** 5
+**Done:** 2026-11-28
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
 **Source:** tasks/review/2026/11/28/repo-review.md §4.1, §6.6 F1
-**Depends on:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`; do
-`tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md` first, so the new tests go into a harness that
-keeps them.
+**Followed:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md` and
+`tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`.
 
-## BLUF
+## Why
 
-The 2026-11-28 review found five places where the authors' code returns a wrong answer without an error.
-Fix each in `src/`, with a test written first that fails on today's code. Done means the five tests exist
-and pass under Chez Scheme and Gambit, the rest of the gate still passes, and each fix has an entry in
-`tasks/reference/changes-from-upstream.md`.
+The review of 2026-11-28 found five places where the authors' code returned a wrong answer without an
+error. Each was fixed in the copy (`src/`), with a test written first and seen to fail.
 
-## Context
+## What was done, in order
 
-**Read first:** the record's §4.1, which has for each defect the lines, the program that shows it and the
-answer it gives today; `tasks/reference/upstream-infrastructure.md` for the scanner.
+For the first three the tests were written and the gate run before any fix: 19 harness groups failed on
+the scanner test, `test6` on the method-call test (2 expected, 3 given, in the translated run), and the two
+type-name groups on their first check. After the fixes all passed.
 
-**The five** (line numbers are `upstream/`'s):
+1. **The scanner (`src/sllgen.scm`, §4.1.1).** A character that begins no token is now an error ("No token
+   begins with the character #\@ on line 1"). The original took an empty buffer in `process-buffer` to
+   mean the end of the input; the lookahead character tells the two cases apart. Two tests in group
+   `lang3-5`, which most chapter files include, so 19 groups run them. No program of the book's suite had
+   relied on dropped text: nothing else changed its answer.
+2. **The translated method call (`src/6-interp.scm`, §4.1.2).** `apply-method-indexed-exp` passes the
+   arguments it has already evaluated. One typed test in group `lang6` with a side effect in an argument;
+   it runs interpreted, checked and translated.
+3. **Abstract type names (`src/4-3.scm`, `src/4-4.scm`, §4.1.3).** `fresh-type` puts `%` between a name
+   that ends in a digit and the serial number.
+   - Rejected: a separator in every name. The suite's expected types are written as the program's name
+     (`foo`) and matched against the internal one (`foo8`) by the rule "same root, then digits"; a
+     separator everywhere would have broken every such test.
+   - The serial number lives for the whole process, so a harness test would depend on what ran before it.
+     The checks are therefore in a file of their own, `tests/check-fresh-type.scm`, run in a fresh process
+     after each of the two files (groups `check-fresh-type-4-3`, `check-fresh-type-4-4`).
+4. **`throw` (`src/8-5print.scm`, `src/8-5.scm`, §4.1.4).** `cps-of-throw-exp` tests the value expression,
+   and its helpers wrap the generated name in `var-exp`. The original and the copy were run side by side
+   on five programs: the original converted only the one with two simple operands and stopped with an error
+   on the other four; the copy converts all five. The agent read the five terms and found each correct (the
+   value is computed first, then the continuation, and the continuation in force is dropped) before
+   recording them as five tests in group `lang8-5print`. Both systems number the generated names alike
+   here, which matters because that file compares with `equal?`.
+   - Left alone: the same three procedures in `src/8-4.scm`. Its grammar's `throw` production is commented
+     out, so they cannot be reached and no test could show a fix.
+   - `8-5.scm` has the same fix and no harness; its tests are
+     `tasks/add-tests-for-the-files-that-have-none.md`.
+5. **`2-3-4.scm` (§4.1.5)** became three files, one per representation of environments:
+   `src/2-3-4-list-ribs.scm`, `src/2-3-4-vector-ribs.scm`, `src/2-3-4-lexical.scm` (decided by William
+   Emerison Six <billsix@gmail.com>, 2026-11-28, "go with your recommendations", over leaving it whole with
+   a comment). The definitions are the authors'; each file repeats `empty-env`, and `rib-find-position`
+   where needed. `tests/check-2-3-4.scm` has 15 checks, group `check-2-3-4`, which replaces the copy's
+   `load:2-3-2.scm,2-3-4.scm` group. `make diff-upstream` now also lists a file of `upstream/` that the copy
+   lacks ("absent").
 
-| § | Where | Today | Wanted |
-|---|---|---|---|
-| 4.1.1 | `sllgen.scm:1478-1481`, `process-buffer` | the scanner treats a character that starts no token as end of input: `(run "+(1,2) @ junk ((")` gives 3 | an `sllgen:error` in phase `scanning` naming the character and line |
-| 4.1.2 | `6-interp.scm:102-112`, `apply-method-indexed-exp` | a translated method call evaluates its arguments twice: a program with a side effect in an argument gives 2 interpreted and 3 translated | use the `args` already bound at line 104 |
-| 4.1.3 | `4-3.scm:278-286`, `4-4.scm:239-247`, `fresh-type` | name plus counter collides (`a1`+1 and `a`+11 are both `a11`), so one abstract type is accepted as another | a name that cannot collide (a separator no identifier of the language holds, or the counter alone as the identity) |
-| 4.1.4 | `8-5print.scm:324-354`, `8-5.scm:276-306`, `cps-of-throw-exp` | `throw` with a non-simple operand stops with "can't call cps-of-simple-exp on non-simple expression" | the corrected version at `8-5set.scm:333-361`; also remove the dead copy at `8-4.scm:318-348` or leave it with a reason |
-| 4.1.5 | `2-3-4.scm:44-46` | the file's third `extend-env` builds a bare vector that its `apply-env` (line 32) cannot read | split the file in three, one per representation (see Decisions) |
+## Result
 
-## Plan
+`make test`, each system: 961 tests in 40 groups, 875 compared, 86 skipped, none incorrect.
+`make test-upstream`: unchanged, 820 in 37 groups.
 
-For each defect, in the order above:
+## Where the detail is
 
-1. Write the test from the record's program, in `tests/`, in the group of the chapter it belongs to (a new
-   group where none fits, such as for the scanner). Run it and see it fail the way the record says.
-2. Fix the code in `src/`. Keep the change as small as the defect.
-3. Run the whole gate under both systems. The scanner is shared by every language, so read the result of
-   4.1.1 with care: a test program in `tests/test-suite.scm` that has trailing junk and passed only because
-   the junk was dropped will now fail. That is a defect in the test; fix the test and note it.
-4. Add the entry to `tasks/reference/changes-from-upstream.md`.
-
-Then update `tasks/reference/upstream-file-inventory.md` (the row for `2-3-4.scm`), the gotcha about the
-scanner in `tasks/reference/upstream-infrastructure.md`, and `CLAUDE.md` where it says the defects are
-recorded and not fixed.
-
-## Decisions
-
-- **`2-3-4.scm` is split into three files, one per representation of environments, each usable on its
-  own** (William Emerison Six <billsix@gmail.com>, 2026-11-28: "go with your recommendations"; the alternative was to leave it whole with a comment and a test). The file holds three
-  representations one after another, each redefining the last, so after a whole load only
-  `apply-env-lexical` works. Name the three files for the representation each holds, keep each needing
-  `2-3-2.scm` first if it does today, and record in `tasks/reference/changes-from-upstream.md` which lines
-  of the original went to which file. `upstream/2-3-4.scm` stays whole.
-
-## Open questions
-
-None.
+Each change, with what the original did, is in `tasks/reference/changes-from-upstream.md`, which also has
+the table of which lines of `2-3-4.scm` went to which file.

@@ -109,7 +109,7 @@
                 pos)
               class-name
               obj
-              (eval-expressions rands env)))))
+              args))))
 
       (cast-exp (exp name)
         (let ((obj (eval-expression exp env)))

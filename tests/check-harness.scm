@@ -18,17 +18,18 @@
         (set! all-tests saved)
         value))))
 
-;;; Every test the suite writes is stored: test-suite.scm has 162 and
-;;; added-tests.scm has 9.
-
-(check 'suite-keeps-every-test 171
-  (lambda () (length all-tests)))
+;;; Every test test-suite.scm writes is stored, whatever other groups use
+;;; its name: all 17 of group oop, and the 35 of group lang6 (added-tests.scm
+;;; has one more there).
 
 (check 'suite-keeps-all-of-oop 17
   (lambda () (check-harness:count-in-group 'oop)))
 
-(check 'suite-keeps-all-of-lang6 35
+(check 'suite-keeps-all-of-lang6 36
   (lambda () (check-harness:count-in-group 'lang6)))
+
+(check 'suite-keeps-both-tests-once-named-cps-8 9
+  (lambda () (check-harness:count-in-group 'lang8-4)))
 
 ;;; A test is known by its group and its name.
 

@@ -236,15 +236,24 @@
       (expand-type-expressions texps tenv)
       tenv)))
 
+;; The internal name of an abstract type: the name the program gave it and
+;; a serial number.  A name that ends in a digit gets "%" in between, a
+;; character no identifier of the language holds, so that two types
+;; never share an internal name (a1 with number 1, and a with number 11).
 (define fresh-type
   (let ((serial-number 0))
     (lambda (s)
       (set! serial-number (+ serial-number 1))
       (atomic-type 
         (string->symbol
-          (string-append
-            (symbol->string s)
-            (number->string serial-number)))))))
+          (let ((name (symbol->string s)))
+            (string-append
+              name
+              (if (char-numeric?
+                    (string-ref name (- (string-length name) 1)))
+                "%"
+                "")
+              (number->string serial-number))))))))
 
 (define type-of-lettype-exp
   (lambda (type-name texp

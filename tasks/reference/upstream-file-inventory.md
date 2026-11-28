@@ -19,7 +19,8 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 | `2-2-2.scm` | lambda-calculus `expression` datatype; `occurs-free?`, `parse-expression`, `unparse-expression` | nothing |
 | `2-3-2.scm` | environments as procedures; `list-find-position`, `list-index` | nothing |
 | `2-3-3.scm` | `environment` datatype, `apply-env` | **`2-3-2.scm`** (for `list-find-position`) |
-| `2-3-4.scm` | three successive list and vector representations of environments; `apply-env-lexical` | **`2-3-2.scm`**. After the whole file is loaded only `apply-env-lexical` works; `apply-env` belongs to the second representation |
+| `2-3-4-list-ribs.scm`, `2-3-4-vector-ribs.scm`, `2-3-4-lexical.scm` (copy only) | the three representations of `2-3-4.scm`, one per file, each usable alone: ribs of two lists; ribs of a list and a vector; vectors found by depth and position (`apply-env-lexical`) | **`2-3-2.scm`** for the first two; nothing for the third |
+| `2-3-4.scm` (`upstream/` only) | the same three representations in one file, each redefining the last | **`2-3-2.scm`**. After the whole file is loaded only `apply-env-lexical` works; `apply-env` belongs to the second representation |
 | `2-4.scm` | a queue built from closures: `create-queue` and four selectors | nothing |
 | `2-unify.scm` | `term` datatype, substitutions as procedures, `unify-term`, `parse-term`, `unparse-term` | nothing |
 
@@ -37,7 +38,7 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 (leaf-sum (interior-node 'a (leaf-node 3) (interior-node 'b (leaf-node 4) (leaf-node 5)))) => 12
 (unparse-expression (parse-expression '(lambda (x) (f (f x)))))  => (lambda (x) (f (f x)))
 2-3-2:  (apply-env (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 'z) => 3
-2-3-2 then 2-3-4:  (apply-env-lexical (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 1 0) => 3
+2-3-4-lexical:  (apply-env-lexical (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 1 0) => 3
 ```
 
 ## Chapters 3 to 8: one language per file

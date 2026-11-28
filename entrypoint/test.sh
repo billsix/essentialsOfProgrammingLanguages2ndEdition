@@ -63,9 +63,16 @@ esac
 
 # The groups of all-tests.scm's do-all-tests, in its order, with the files it
 # leaves out.
+# 2-3-4.scm exists in upstream/ only: the copy has it as three files, which the
+# group check-2-3-4 loads and uses.
+if [ "${EOPL_TREE:-copy}" = upstream ]; then
+    load_2_3_4=(load:2-3-2.scm,2-3-4.scm)
+else
+    load_2_3_4=()
+fi
 groups=(
     load:1.scm
-    load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm load:2-3-2.scm,2-3-4.scm load:2-4.scm
+    load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm "${load_2_3_4[@]}" load:2-4.scm
     load:2-unify.scm
     test3-5 test3-6-1 test3-6-2 test3-6-3 test3-7 test3-8-1 test3-8-2 test3-8-3 test3-9
     test4-2 test4-3 test4-4
@@ -77,7 +84,7 @@ groups=(
 )
 # The copy has groups of this repository's own (tests/added-groups.scm).
 if [ "${EOPL_TREE:-copy}" != upstream ]; then
-    groups+=(check-harness)
+    groups+=(check-harness check-2-3-4 check-fresh-type-4-3 check-fresh-type-4-4)
 fi
 # Recorded output, per tree: the copy's changes can change what a group prints.
 if [ "${EOPL_TREE:-copy}" = upstream ]; then

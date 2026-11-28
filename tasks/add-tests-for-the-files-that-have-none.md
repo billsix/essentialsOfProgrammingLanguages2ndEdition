@@ -24,7 +24,7 @@ test, and both systems pass.
 are the first tests. `8-5.scm` has `run` and `test-all` (ten programs, pretty-printed, nothing compared).
 
 **What the gate does today:** `entrypoint/test.sh` runs `load:1.scm`, `load:2-2-1.scm`, `load:2-2-2.scm`,
-`load:2-3-2.scm`, `load:2-3-3.scm`, `load:2-3-2.scm,2-3-4.scm`, `load:2-4.scm`, `load:2-unify.scm` and
+`load:2-3-2.scm`, `load:2-3-3.scm`, `load:2-4.scm`, `load:2-unify.scm` and
 `load:8-5.scm`, each passing when the load ends without an error.
 
 ## Plan

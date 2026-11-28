@@ -75,7 +75,7 @@ Four things about the book's files that shape the gate:
 - **`2-3-3.scm` and `2-3-4.scm` need `2-3-2.scm` loaded first**, for its `list-find-position`:
   `2-3-3.scm`'s `apply-env` calls it, and `2-3-4.scm` binds `rib-find-position` to it. `upstream/README`
   lists the load groups of chapters 3, 5 and 6 and does not mention this one. The gate loads `2-3-4.scm`
-  after `2-3-2.scm`. It loads `2-3-3.scm` alone, which passes because loading calls nothing; a call of
+  after `2-3-2.scm` (in the copy, where that file is three, the group `check-2-3-4` loads and uses each). It loads `2-3-3.scm` alone, which passes because loading calls nothing; a call of
   `apply-env` would fail (`tasks/add-tests-for-the-files-that-have-none.md` puts that right).
 - **The chapter 1 and 2 files have no tests** in `test-suite.scm`; the gate only loads them.
 
