@@ -25,7 +25,8 @@ somewhere to be tried. MIT Scheme is not packaged for Fedora 45 (checked 2026-11
 
 **Read first:** `CLAUDE.md` (how this repository is laid out), `tasks/reference/upstream-code-licence.md`
 (how the licence of this book's code was researched, and what "no licence stated" led to), and
-`tasks/run-the-code-in-a-scheme-container.md` (what running a book's code on a current system took).
+`tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` (what running a book's code on a current
+system took).
 
 ## Leads to check (unverified)
 
