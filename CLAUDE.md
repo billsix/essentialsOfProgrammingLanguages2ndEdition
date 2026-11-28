@@ -62,8 +62,8 @@ one are fixed (2026-11-28); each fix, and what was left alone, is in
 
 Open tasks:
 
-1. `tasks/check-the-number-of-arguments-in-procedure-calls.md` — blocked on one answer from the
-   maintainer: whether the book sets that check as an exercise.
+1. `tasks/check-the-number-of-arguments-in-procedure-calls.md` — the one defect of the review not yet
+   fixed; proposed, waiting for his go-ahead.
 2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four options, put off
    by him on 2026-11-28 ("we will deal with that later").
 3. Three research tasks about other books' code, each for a repository of its own:

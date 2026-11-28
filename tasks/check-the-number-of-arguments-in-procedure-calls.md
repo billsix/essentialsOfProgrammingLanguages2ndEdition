@@ -1,8 +1,6 @@
 # Check the number of arguments in procedure calls, in the interpreters of chapters 3 to 5
 
-**Status:** blocked
-**Blocked on:** the maintainer's answer to one question: does the book set this check as an exercise?
-**Recheck:** ask him; cleared when he answers yes or no.
+**Status:** proposed — needs go-ahead
 **Priority:** 6
 **Difficulty:** 3
 **Created:** 2026-11-28, split from `tasks/archive/2026/11/28/fix-the-wrong-and-missing-error-messages.md`,
@@ -14,25 +12,21 @@ whose other seven defects are fixed.
 The interpreters of chapters 3 to 5 do not check that a procedure is called with as many arguments as it
 has parameters: in `src/3-5.scm`, `(proc(x) x 1 2)` gives 1, and too few arguments end in an error of the
 Scheme system (`list-ref` or `vector-ref`) that the test harness cannot catch. Only `src/3-9.scm` checks.
-Done means either each of those interpreters reports the mismatch through `eopl:error`, with a test, or
-the limit is recorded as the book's intention and this task is closed without a change.
+Done means each of those interpreters reports the mismatch through `eopl:error`, with tests that failed
+before the change, and the gate passes under both systems.
 
 ## Context
 
-**Decided (William Emerison Six <billsix@gmail.com>, 2026-11-28, "go with your recommendations"):** add the check to every interpreter of
-chapters 3 to 5 **unless the book leaves it to the reader as an exercise**. The agent cannot read the
-book, and the decision told it to ask once before starting; the maintainer was away while the rest of the
-batch ran, so this one defect was left out and waits here.
-
-**Unverified, from the agent's memory of the book and not from the text:** the second edition may have an
-exercise in chapter 3 asking the reader to make the interpreter report a call with the wrong number of
-arguments. If it does, the unchecked call is what the book intends its code to do.
+**Decided (William Emerison Six <billsix@gmail.com>, 2026-11-28):** add the checks, as a task of its own. The earlier decision the same day
+had a condition (add them unless the book sets the check as an exercise, and ask him first). Asked, he
+answered "make it a follow up task", which settles it: the checks are wanted whatever the book leaves to
+the reader, and the copy is this repository's to correct.
 
 **Read first:** `tasks/reference/changes-from-upstream.md` (how a change to the copy is recorded);
 `src/3-9.scm`, `apply-procval`, for the check the authors wrote themselves ("wrong number of arguments to
 procedure"); `tests/added-tests.scm` for where the tests go.
 
-## Plan, if the answer is "not an exercise"
+## Plan
 
 1. Tests first, in `tests/added-tests.scm`, group `lang3-5` (which the files of chapters 3, 5 and 7
    include): a call with one argument too many and one with one too few, each expecting `error`. Run the
@@ -45,5 +39,4 @@ procedure"); `tests/added-tests.scm` for where the tests go.
 
 ## Open questions
 
-1. Does the book set "report a call with the wrong number of arguments" as an exercise for the
-   interpreters of chapter 3? (yes: close this task and record the limit; no: add the checks)
+None.

@@ -47,8 +47,9 @@ the original does; the third needs nothing. (§4.1.5; decided by William Emeriso
   the first such character and the parser saw a shorter program: `(run "+(1,2) @ junk ((")` gave 3. Every
   language of the book shares the scanner. (§4.1.1)
 
-- **Not changed, and still open:** a call with the wrong number of arguments is not checked in the
-  interpreters of chapters 3 to 5 (§4.2.7); see `tasks/check-the-number-of-arguments-in-procedure-calls.md`.
+- **Not changed yet:** a call with the wrong number of arguments is not checked in the interpreters of
+  chapters 3 to 5 (§4.2.7). The checks are to be added:
+  `tasks/check-the-number-of-arguments-in-procedure-calls.md`.
 
 ### `src/6-interp.scm`
 
