@@ -56,7 +56,7 @@ Open tasks:
 1. The five that fix the copy, in this order:
    `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`,
    `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`,
-   `tasks/add-tests-for-the-files-that-have-none.md`,
+   `tasks/archive/2026/11/28/add-tests-for-the-files-that-have-none.md`,
    `tasks/fix-the-wrong-and-missing-error-messages.md`,
    `tasks/readme-table-of-what-to-type-per-chapter.md`.
 2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four options, put off
