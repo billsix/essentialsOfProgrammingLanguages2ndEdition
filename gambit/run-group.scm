@@ -7,13 +7,16 @@
 ;;; command-line argument as a file to load.
 ;;;
 ;;; The same groups as chez/run-group.scm: a name beginning test is a procedure
-;;; of upstream/all-tests.scm, and load:FILE[,FILE...] only loads those files,
+;;; of all-tests.scm, and load:FILE[,FILE...] only loads those files,
 ;;; in order. An error ends the script with a failing status.
 
 ;; Gambit's own load, for this repository's init file; the init file then
 ;; binds load to a procedure that keeps macros (see gambit/init.scm).
 (load "gambit/init.scm")
-(load "all-tests.scm")
+(load (string-append eopl-tree:tests-folder "all-tests.scm"))
+;; The groups this repository adds; the authors' tree has none.
+(if (not (string=? eopl-tree:tests-folder ""))
+    (load (string-append eopl-tree:tests-folder "added-groups.scm")))
 
 (define run-group:load-prefix "load:")
 

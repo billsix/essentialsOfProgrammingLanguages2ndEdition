@@ -11,7 +11,7 @@ doing to make an environment")
 
 The code in `upstream/` is the book's authors', and neither their web pages nor any file states a licence
 for it, so there is no licence to comply with and no stated permission to redistribute it. The repository
-is published on GitHub, and an edited copy of the code is planned. The maintainer wants to be in
+is published on GitHub, and it now also holds an edited copy of the code (`src/`, `tests/`). The maintainer wants to be in
 compliance. Done means he has chosen one of the four
 options below, the choice is carried out, and `tasks/reference/upstream-code-licence.md`, `CLAUDE.md` and
 `README.md` record the outcome.
@@ -29,13 +29,13 @@ and publishes the authors' 56 files, unmodified.
 
 **The edited copy (2026-11-28).** The review of that day found defects in the authors' code, and the
 maintainer decided to copy the code into `src/` and `tests/` and fix the copy, leaving `upstream/` as imported
-(`tasks/copy-the-authors-code-into-editable-folders.md`). He knew what that adds: "I know I will still need to
+(`tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`). He knew what that adds: "I know I will still need to
 ask upstream copyright holders. I will deal with that later" (William Emerison Six <billsix@gmail.com>). Asked
 for the choice among the four options the same day, he answered "we will deal with that later". Two
 consequences for the options below: a request to the authors (option 1) has to cover publishing modified
 versions as well as the unmodified files, and fetching at build time (option 2) no longer removes the authors'
 text from the repository unless the copy becomes a set of patches. The list of modifications to show the
-authors is `tasks/reference/changes-from-upstream.md`, which the copy task creates.
+authors is `tasks/reference/changes-from-upstream.md`.
 
 **What the repository does already, whatever is chosen:** `upstream/` is unmodified and its origin is
 stated; the repository has no `LICENSE` file; nothing claims rights over the authors' code; the maintainer's
@@ -93,9 +93,8 @@ reserve if the answer is no or never comes.
 >
 > Thank you for the book.
 
-No address is given here on purpose: take it from his current university page. The sentence about the
-second copy is true only once the copy task and at least one fix are done; drop it if the request goes out
-before then, and attach `tasks/reference/changes-from-upstream.md` if it goes out after.
+No address is given here on purpose: take it from his current university page. Attach
+`tasks/reference/changes-from-upstream.md`, the list of changes the letter mentions.
 
 ## Plan
 

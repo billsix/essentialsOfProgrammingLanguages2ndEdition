@@ -13,7 +13,7 @@ changing or redistributing it. There is therefore no upstream licence to comply 
 reading, code published without a licence remains under its authors' copyright with no rights granted
 beyond what the law allows anyway. The careful course is to keep the files unmodified, say whose they are
 and where they came from, and claim nothing over them, which is how `upstream/` is kept; the only way to
-get real permission is to ask the authors. The maintainer has decided to keep an edited copy as well and to
+get real permission is to ask the authors. The maintainer keeps an edited copy as well and has decided to
 ask later (see "What follows for this repository").
 
 ## Where it was looked for, and what was there
@@ -50,14 +50,16 @@ adapted from a file by Will Clinger; `scm-init.scm` carries an RCS id naming `le
 
 - **`upstream/` stays unmodified**, with its origin stated (`CLAUDE.md`, `README.md`). No `LICENSE` file at
   the repository root claims anything over it.
-- **An edited copy is planned, and it widens what has to be asked.** After the review of 2026-11-28 found
-  defects in the authors' code, the maintainer decided to copy it into `src/` and `tests/` and fix the copy
+- **The repository also holds an edited copy, which widens what has to be asked.** After the review of
+  2026-11-28 found defects in the authors' code, the maintainer decided to copy it into `src/` and `tests/`
+  and fix the copy
   (William Emerison Six <billsix@gmail.com>, 2026-11-28: "I know I will still need to ask upstream
-  copyright holders. I will deal with that later"; the task is `tasks/copy-the-authors-code-into-editable-folders.md`). Once the copy changes, the
-  repository publishes modified versions of the authors' files as well as the originals. In the agent's
+  copyright holders. I will deal with that later"; the task is `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`). The copy
+  was made and 16 of its files changed the same day, so the repository holds modified versions of the
+  authors' files as well as the originals. In the agent's
   reading that needs the authors' permission as much as redistribution does. The copy carries no licence
   and no claim of rights, and every change to it is listed in `tasks/reference/changes-from-upstream.md`
-  (created by the copy task) so the authors can be shown exactly what was changed.
+  so the authors can be shown exactly what was changed.
 - **Files written for this repository** (the container, the init files, the documents) are the
   maintainer's and can carry any licence he chooses; they are separate files, so the choice does not depend
   on the upstream code's status. Until he chooses, they carry none. If he adds one, the `LICENSE` file or

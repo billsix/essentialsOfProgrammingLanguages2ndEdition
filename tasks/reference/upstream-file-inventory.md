@@ -6,7 +6,14 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 2026-11-28 from a full read of the files. The infrastructure files are in
 `tasks/reference/upstream-infrastructure.md`.
 
-## Chapters 1 and 2: definitions, no language, no tests
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
+## Chapters 1 and 2: definitions, no language, no tests of the authors'
+
+The copy's gate checks them in the groups `check-1`, `check-2-2`, `check-2-3`, `check-2-3-4` and
+`check-2-4` (`tests/check-*.scm`, which also show how each procedure is called).
 
 | File | Holds | Needs first |
 |---|---|---|
@@ -15,7 +22,8 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 | `2-2-2.scm` | lambda-calculus `expression` datatype; `occurs-free?`, `parse-expression`, `unparse-expression` | nothing |
 | `2-3-2.scm` | environments as procedures; `list-find-position`, `list-index` | nothing |
 | `2-3-3.scm` | `environment` datatype, `apply-env` | **`2-3-2.scm`** (for `list-find-position`) |
-| `2-3-4.scm` | three successive list and vector representations of environments; `apply-env-lexical` | **`2-3-2.scm`**. After the whole file is loaded only `apply-env-lexical` works; `apply-env` belongs to the second representation |
+| `2-3-4-list-ribs.scm`, `2-3-4-vector-ribs.scm`, `2-3-4-lexical.scm` (copy only) | the three representations of `2-3-4.scm`, one per file, each usable alone: ribs of two lists; ribs of a list and a vector; vectors found by depth and position (`apply-env-lexical`) | **`2-3-2.scm`** for the first two; nothing for the third |
+| `2-3-4.scm` (`upstream/` only) | the same three representations in one file, each redefining the last | **`2-3-2.scm`**. After the whole file is loaded only `apply-env-lexical` works; `apply-env` belongs to the second representation |
 | `2-4.scm` | a queue built from closures: `create-queue` and four selectors | nothing |
 | `2-unify.scm` | `term` datatype, substitutions as procedures, `unify-term`, `parse-term`, `unparse-term` | nothing |
 
@@ -33,7 +41,7 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 (leaf-sum (interior-node 'a (leaf-node 3) (interior-node 'b (leaf-node 4) (leaf-node 5)))) => 12
 (unparse-expression (parse-expression '(lambda (x) (f (f x)))))  => (lambda (x) (f (f x)))
 2-3-2:  (apply-env (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 'z) => 3
-2-3-2 then 2-3-4:  (apply-env-lexical (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 1 0) => 3
+2-3-4-lexical:  (apply-env-lexical (extend-env '(x y) '(1 2) (extend-env '(z) '(3) (empty-env))) 1 0) => 3
 ```
 
 ## Chapters 3 to 8: one language per file
@@ -63,7 +71,7 @@ named) to run its tests.
 | `7-6.scm` | logic programming: unification, rules, backtracking | nothing | `(test)`, `(test1)`, `(test2)`; `(run-all)` prints all three | `test7-6` (recorded output) |
 | `8-4.scm` | conversion to continuation-passing style | nothing | `(cps "(f (g x))")`; `(cps-all)` | `test8-4` |
 | `8-4danvy.scm` | the same in one pass | nothing | `(cps "…")` | `test8-4danvy` |
-| `8-5.scm` | the `8-4` converter plus `letcc` and `throw` | nothing | `(run "(f (g x))")`; `(test-all)` pretty-prints ten programs | `load:8-5.scm` (loaded only) |
+| `8-5.scm` | the `8-4` converter plus `letcc` and `throw` | nothing | `(run "(f (g x))")`; `(test-all)` pretty-prints ten programs | `check-8-5` in the copy; loaded only in `upstream/` |
 | `8-5print.scm` | adds `print`, `letcc`, `throw` | nothing | `(cps "…")` | `test8-5print` |
 | `8-5set.scm` | adds `set` | nothing | `(cps "…")`, `(run "…")` | `test8-5set` |
 
@@ -77,8 +85,9 @@ first mostly works, because each file redefines what it needs, with these except
 - After `8-5.scm` is loaded on top of another chapter 8 file, `cps` and `cps-all` are still the earlier
   file's.
 - `7-3.scm`'s seven globals stay bound.
-- The type-name counter of `4-3.scm` and `4-4.scm`, and the name list of `7-6.scm`, carry over from one run
-  to the next, so printed names depend on what ran before.
+- The type-name counter of `4-3.scm` and `4-4.scm` carries over from one run to the next, so printed
+  names depend on what ran before. In `upstream/` the name list of `7-6.scm` does too; the copy starts it
+  afresh for each query.
 
 ## Banners that do not name their file
 

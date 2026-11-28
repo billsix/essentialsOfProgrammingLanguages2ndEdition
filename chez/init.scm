@@ -1,15 +1,28 @@
 ;;; chez/init.scm -- load the book's infrastructure into a current Chez Scheme.
 ;;;
 ;;; Start Chez Scheme in the repository's root and load this file; it leaves the
-;;; current directory at upstream/, where the book's files load each other by
-;;; relative name:
+;;; current directory at the folder of the chapter files, which load each other
+;;; by relative name:
 ;;;
 ;;;     scheme chez/init.scm          ; then, at the prompt: (load "3-5.scm") (run-all)
 ;;;
-;;; It does three things the authors' own upstream/chez-init.scm (written for
-;;; Chez Scheme 6.1) does not, and then loads that file unchanged.
+;;; It does what the authors' own upstream/chez-init.scm (written for Chez
+;;; Scheme 6.1) does, and two things that file does not (sections 1 and 3).
 
-(current-directory "upstream")
+;;; 0. Which tree.
+;;;
+;;; The repository holds the book's code twice: upstream/, the authors' files
+;;; as imported and never edited, all in one folder; and the copy this
+;;; repository edits, with the infrastructure and chapter files in src/ and the
+;;; test harness, suite and driver in tests/. The environment variable
+;;; EOPL_TREE chooses: "upstream", or anything else (or unset) for the copy.
+
+;; The folder of the test files, as a prefix relative to the chapter files'
+;; folder, which becomes the current directory.
+(define eopl-tree:tests-folder
+  (if (equal? (getenv "EOPL_TREE") "upstream")
+      (begin (current-directory "upstream") "")
+      (begin (current-directory "src") "../tests/")))
 
 ;;; 1. Names the book defines that Chez Scheme now binds itself.
 ;;;
@@ -53,13 +66,18 @@
     (let ((n (string-length string)) (m (string-length suffix)))
       (and (>= n m) (string=? (substring string (- n m) n) suffix)))))
 
-;; Every file of the book except the init files of the other Scheme systems.
+;; Every file of the book in the chosen tree, except the authors' init files.
 (define chez-init:book-files
   (filter
     (lambda (file)
       (and (chez-init:ends-with? file ".scm")
            (not (chez-init:ends-with? file "-init.scm"))))
-    (directory-list ".")))
+    (append
+      (directory-list ".")
+      (if (string=? eopl-tree:tests-folder "")
+          '()
+          (map (lambda (file) (string-append eopl-tree:tests-folder file))
+               (directory-list eopl-tree:tests-folder))))))
 
 (define chez-init:shadowed-primitives '())
 
@@ -78,15 +96,27 @@
       (chez-init:file-names file)))
   chez-init:book-files)
 
-;;; 2. The authors' init file, unchanged: it loads r5rs.scm, sllgen.scm,
-;;; define-datatype.scm, test-harness.scm and test-suite.scm, and points the
-;;; pretty-printers at Chez's.
+;;; 2. What the authors' init file for Chez Scheme does: load the
+;;; infrastructure and point the pretty-printers at Chez's. r5rs.scm copies its
+;;; plain printer into each of the three names, so all three are set.
 
-(load "chez-init.scm")
+(load "r5rs.scm")
+
+(set! sllgen:pretty-print pretty-print)
+(set! eopl:pretty-print pretty-print)
+(set! define-datatype:pretty-print pretty-print)
+
+(load "sllgen.scm")
+(load "define-datatype.scm")
+(load (string-append eopl-tree:tests-folder "test-harness.scm"))
+(load (string-append eopl-tree:tests-folder "test-suite.scm"))
+;; The tests this repository adds; the authors' tree has none.
+(if (not (string=? eopl-tree:tests-folder ""))
+    (load (string-append eopl-tree:tests-folder "added-tests.scm")))
 
 ;;; 3. Batch behaviour.
 ;;;
-;;; The authors' file sets eopl:error-stop to break, which waits at Chez's
+;;; The authors' init file sets eopl:error-stop to break, which waits at Chez's
 ;;; break prompt, and the test harness calls it after the first wrong answer
 ;;; (stop-after-first?). Here a wrong answer is recorded and the run goes on,
 ;;; so one run reports every failure; and an eopl:error raised outside a test
@@ -97,3 +127,20 @@
 (set! eopl:error-stop
   (lambda ()
     (error 'eopl:error-stop "the book's code reported an error outside a test")))
+
+;;; 4. A way to survive an error of the Scheme system itself.
+;;;
+;;; The book's code reports its own errors through eopl:error, which the test
+;;; harness catches. An error the Scheme system raises (an unbound variable,
+;;; car of a non-pair) ends the run, and R5RS has no way to catch one. This
+;;; calls a procedure of no arguments and returns its value, or the symbol
+;;; error if the system raised an error. tests/check-define-datatype.scm uses
+;;; it.
+
+(define host:value-or-error
+  (lambda (thunk)
+    (call/cc
+      (lambda (escape)
+        (with-exception-handler
+          (lambda (condition) (escape 'error))
+          thunk)))))

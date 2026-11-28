@@ -6,6 +6,10 @@ which is not edited. Written 2026-11-28 from a full read of the files (the revie
 `tasks/review/2026/11/28/repo-review.md` holds the defects found on the way; a few that change how to use
 the code are repeated here).
 
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
 ## `sllgen.scm`: the scanner and LL(1) parser generator (2,310 lines)
 
 **Entry points (lines 44-161).** All take `(scanner-spec grammar)` except the last.
@@ -29,8 +33,9 @@ own, placed in front.
 `sllgen:action-preference-list` (line 1251: strings, then symbols, then numbers, then skip), so a keyword
 beats an identifier of the same length. A token is `(class datum line)`; a location is a line number only.
 
-> Gotcha: the scanner stops without an error at the first character that starts no token, and the parser
-> then sees end of input. `(run "+(1,2) @ junk ((")` gives 3. (Review §4.1.1.)
+> Gotcha, in `upstream/` only: the scanner stops without an error at the first character that starts no
+> token, and the parser then sees end of input. `(run "+(1,2) @ junk ((")` gives 3. (Review §4.1.1.) In the
+> copy it is an error: "No token begins with the character #\@ on line 1".
 
 **Grammar.** A list of `(lhs (rhs-item …) variant-name)`; the first `lhs` is the start symbol. An rhs-item
 is a string (a keyword; no field), a symbol (a non-terminal if some production has it as `lhs`, otherwise a
@@ -96,9 +101,9 @@ clears it.
 `(add-test! group name program answer)` stores one outcome; `(add-typed-test! group name program type
 answer)` stores the answer and the type.
 
-> Gotcha: a test is keyed on its **name alone**, and a later test with the same name replaces the earlier
-> one whatever its group. `test-suite.scm` writes 162 tests and 147 remain; group `oop` keeps 8 of its 17.
-> (Review §6.1.)
+> Gotcha, in `upstream/` only: a test is keyed on its **name alone**, and a later test with the same name
+> replaces the earlier one whatever its group. `test-suite.scm` writes 162 tests and 147 remain; group
+> `oop` keeps 8 of its 17. (Review §6.1.) The copy keys a test on group and name and stores all 162.
 
 **Groups.** Eighteen: `lang3-1`, `lang3-5`, `lang3-6`, `lang3-7`, `lang3-8ref`, `lang3-8name`,
 `lang3-8need`, `lang3-9`, `lang4-2`, `lang4-3`, `lang4-4`, `lang6`, `oop`, `lang7-4`, `lang7-5`, `lang8-4`,
@@ -108,12 +113,17 @@ answer)` stores the answer and the type.
 `cps-all` (`6-top.scm` also `interpret-all` and `translate-all`) as
 `(run-experiment experiment selector groups all-tests)`, naming the groups its language includes, and
 defines the comparison `equal-external-reps?`: `equal?` in most files, `equal-up-to-gensyms?` where the
-answer holds generated names, and a constant `#t` in `8-4danvy.scm`.
+answer holds generated names, and a constant `#t` in `upstream/8-4danvy.scm` (the copy compares up to
+generated names, against a group of its own, `lang8-4danvy`).
 
 **What `run-experiment` prints, per test in a selected group:** "test: NAME" and the program; then either
 "test skipped" (the expected outcome is the symbol `dontrun`) or "correct outcome: X", "actual outcome:", the
 value, and "correct" or "incorrect" on a line of its own. At the end, "no bugs found" or "incorrect answers
 on tests: (…)". The gate (`entrypoint/test.sh`) counts the "test: " and "incorrect" lines.
+
+**`host:value-or-error`**, from this repository's init files and not the book's, calls a procedure and
+gives its value, or `error` if the Scheme system itself raised an error. A check that must survive such an
+error uses it (`tests/check-define-datatype.scm`).
 
 **An expected error** is the outcome `error`. `safely-run-experiment-on-program` swaps `eopl:error-stop` for
 an escape (under `dynamic-wind`), so any `eopl:error` or `sllgen:error` yields `error`, a parse error
@@ -122,7 +132,25 @@ included. An error raised by the Scheme system itself is not caught and ends the
 **`stop-after-first?`** (default true): after "incorrect" the harness calls the real `eopl:error-stop`. This
 repository's init files set it to false.
 
-**`(run-test experiment name)`** runs one test by name.
+**`(run-test experiment name)`** runs one test by name. In the copy a name two groups use is refused,
+and `(run-test-in-group experiment group name)` says which.
+
+**`equal-up-to-gensyms?`** compares two answers up to the numbers at the end of generated names, renamed
+consistently. In `upstream/` it calls two equal booleans or strings different (review §4.2.8); the copy
+compares them.
+
+## What this repository adds in `tests/`
+
+- **`added-tests.scm`**: more tests in the book's harness (`add-test!`), loaded after `test-suite.scm` by
+  both init files. Put a new test of a program in one of the book's languages here, not in
+  `test-suite.scm`, so the authors' tests and this repository's stay apart.
+- **`check.scm`**: `(check 'name expected (lambda () expression))` for a test that is a Scheme expression
+  (the chapter 1 and 2 files and the harness define procedures, not languages). It prints the harness's
+  lines, so the gate counts both kinds alike; an `eopl:error` inside the expression gives the value
+  `error`.
+- **`added-groups.scm`**: one procedure per group of checks (`check-harness`, …), each loading `check.scm`
+  and a file of checks. Both `run-group.scm` files load it after `all-tests.scm`; the gate's list of groups
+  is in `entrypoint/test.sh`.
 
 **Which group procedure of `all-tests.scm` loads what:**
 

@@ -1,0 +1,20 @@
+sllgen.scm 2000-09-25 11:48
+define-datatype.scm version J3 2002-01-02 10:55
+test-harness.scm: unified test harness 2000-12-21 15:24
+test-suite.scm: unified test suite 2001-05-10 16:08
+EOPL test loader 2000-12-27 16:43
+7-3.scm: imperative continuation-passing interpreter 2000-12-18 15:09
+test: apply-a-procedure
+The answer is: 2
+correct outcome: 2
+actual outcome:  2
+correct
+
+test: apply-a-number
+Error reported by eval-expression:
+Attempt to apply non-procedure 3
+correct outcome: error
+actual outcome:  error
+correct
+
+no bugs found

@@ -5,6 +5,10 @@ the ten systems in the image did with it on 2026-11-28. Read it before adding a 
 Scheme and Gambit, the two the gate uses, have their own notes: `tasks/reference/chez-scheme-notes.md` and
 `tasks/reference/gambit-scheme-notes.md`.
 
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
 ## What the code assumes
 
 - **One mutable top-level namespace, with names resolved when a form runs.** Chapter files use a predicate
@@ -48,7 +52,7 @@ directory at `upstream/`.
 
 | System | Command | Result | What it needed, or where it stopped |
 |---|---|---|---|
-| Chez Scheme 10.3.0 | `scheme` | all pass | `chez/init.scm`: seven names that are now primitives |
+| Chez Scheme 10.3.0 | `scheme` | all pass | `chez/init.scm`: names that are now primitives (seven in `upstream/`) |
 | Gambit 4.9.7 | `gsi` | all pass | `gambit/init.scm`: a loader that keeps macros |
 | Chicken 5.4.0 | `csi -q -b FILE` | all pass, 820 test lines, 7.6 output as recorded | nothing |
 | Gauche 0.9.12 | `gosh -I. FILE` | all pass, the same | `-I.` |
@@ -59,6 +63,7 @@ directory at `upstream/`.
 | Kawa 3.1.1 | `kawa -f FILE` | stops in `define-datatype.scm` | colon names |
 | SigScheme 0.9.5 | `sscm FILE` | cannot run it | no `define-syntax` |
 
-The trials for the eight were one attempt each plus one correction of the command line; none has an init
+The trials for the eight ran `upstream/` on 2026-11-28, before the copy existed, and have not been
+repeated on the copy. They were one attempt each plus one correction of the command line; none has an init
 folder or a place in the gate. Scheme 48, Larceny, SCM and PLT Scheme 103, for which the authors ship init
 files, are not packaged for Fedora 45 and were not tried.
