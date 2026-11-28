@@ -5,9 +5,9 @@
 **Difficulty:** 5
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a second task, for after that's
 done, to do a full repo audit of the source code")
-**Depends on:** `tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` (ordering, not a block: the audit needs a way
-to run the code, which that task provides, with Chez Scheme). `tasks/support-gambit-scheme.md` may come
-before or after.
+**Follows:** `tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` and
+`tasks/archive/2026/11/28/support-gambit-scheme.md`, both done 2026-11-28: `make test` runs all of the code
+under Chez Scheme and Gambit Scheme.
 
 ## BLUF
 
@@ -29,8 +29,10 @@ the same day and has its own reference document and task.
 
 **Read first:**
 
-- `CLAUDE.md`, `upstream/README`, `tasks/reference/upstream-code-licence.md`, and the reference document the
-  container task writes about Chez Scheme.
+- `CLAUDE.md`, `upstream/README`, `tasks/reference/upstream-code-licence.md`,
+  `tasks/reference/chez-scheme-notes.md` and `tasks/reference/gambit-scheme-notes.md`. The last two already
+  hold some of what this audit is to establish (the load order chapter 2 needs, the files without tests,
+  the seven names that collide with Chez's primitives); start from them and do not redo that work.
 - The method: the `/audit-repo deep` command and `repo-review-conventions.md` in
   github.com/billsix/runClaudeInContainer (the dimensions, the record's layout, why the record is never
   edited afterwards). This repository is small enough that the main thread can read every file itself;
@@ -50,9 +52,9 @@ the same day and has its own reference document and task.
 1. **Inventory:** every file, what it defines, what it needs loaded first, and which chapter and section it
    belongs to. `upstream/README` gives the outline; check it against the files (for example, `8-5.scm` is in
    the tree and is not in `all-tests.scm`'s `do-all-tests`, and its banner calls it "eight-4.scm").
-2. **What runs:** for each test group of `upstream/all-tests.scm`, under Chez Scheme (and under Gambit if
-   that task is done; the image carries eight more Scheme systems for a spot check): does it load, how many
-   tests run, how many pass. Separate a failure that is
+2. **What runs:** already known for Chez Scheme and Gambit (`make test`: 37 groups, 820 tests, all pass).
+   The image carries eight more Scheme systems; try the suite on those that can take the code, as a
+   portability check, and record what each needs. Separate a failure that is
    the Scheme system's from one that is the code's.
 3. **The infrastructure:** `sllgen.scm` (the scanner and parser generator), `define-datatype.scm` (the
    macros), `test-harness.scm`: how each works, at the level a reader needs before changing or extending
@@ -71,7 +73,7 @@ the same day and has its own reference document and task.
 
 ## Plan
 
-1. Confirm the container task is done and `make test` runs.
+1. Run `make test` and confirm it passes.
 2. Read `upstream/` in dependency order: `r5rs.scm`, `define-datatype.scm`, `sllgen.scm`, the test
    harness, then the chapter files in order.
 3. Run every test group and record the results.
