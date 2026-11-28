@@ -5,7 +5,7 @@
 **Difficulty:** 5
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a second task, for after that's
 done, to do a full repo audit of the source code")
-**Depends on:** `tasks/run-the-code-in-a-scheme-container.md` (ordering, not a block: the audit needs a way
+**Depends on:** `tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` (ordering, not a block: the audit needs a way
 to run the code, which that task provides, with Chez Scheme). `tasks/support-gambit-scheme.md` may come
 before or after.
 

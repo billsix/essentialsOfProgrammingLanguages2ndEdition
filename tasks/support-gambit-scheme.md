@@ -6,7 +6,7 @@
 assumes)
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "start off with whatever scheme you
 recommend, and make a follow up task to support gambit". He likes Gambit Scheme.)
-**Depends on:** `tasks/run-the-code-in-a-scheme-container.md` (ordering: it builds the image, which
+**Depends on:** `tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` (ordering: it builds the image, which
 already carries Gambit, and the Chez gate whose results this task compares against)
 
 ## BLUF
