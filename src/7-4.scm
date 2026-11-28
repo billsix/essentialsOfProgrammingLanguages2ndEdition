@@ -284,7 +284,7 @@
         (if (procval? val)
           (eval-expression body-exp env (try-cont val cont))
           (eopl:error 'eval-expression
-            "Exception handler not a procedure: ~s" handler-val)))
+            "Exception handler not a procedure: ~s" val)))
       (try-cont (handler cont)
         (apply-cont cont val))
       (raise-cont (cont)

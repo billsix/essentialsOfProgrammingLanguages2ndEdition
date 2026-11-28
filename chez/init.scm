@@ -127,3 +127,20 @@
 (set! eopl:error-stop
   (lambda ()
     (error 'eopl:error-stop "the book's code reported an error outside a test")))
+
+;;; 4. A way to survive an error of the Scheme system itself.
+;;;
+;;; The book's code reports its own errors through eopl:error, which the test
+;;; harness catches. An error the Scheme system raises (an unbound variable,
+;;; car of a non-pair) ends the run, and R5RS has no way to catch one. This
+;;; calls a procedure of no arguments and returns its value, or the symbol
+;;; error if the system raised an error. tests/check-define-datatype.scm uses
+;;; it.
+
+(define host:value-or-error
+  (lambda (thunk)
+    (call/cc
+      (lambda (escape)
+        (with-exception-handler
+          (lambda (condition) (escape 'error))
+          thunk)))))

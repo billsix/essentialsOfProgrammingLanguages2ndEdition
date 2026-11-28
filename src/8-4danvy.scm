@@ -9,6 +9,7 @@
 (define cps
   (lambda (string)
     (initialize-gensymbol-counter!)
+    (reserve-names! string)
     (unparse (cps-of-program (scan&parse string)))))
 
 (define cps-all
@@ -131,6 +132,48 @@
 
 ;;; **************** cps transformer ****************
 
+;; A generated name must differ from every identifier of the program
+;; being converted, or a variable of the program would be taken for a
+;; generated one.  The entry procedure calls reserve-names! with the
+;; program's text before converting it.  That also chooses the name of
+;; the continuation variable, k-id: the first of k1, k2, ... that the
+;; program does not use.  gensymbol then passes over every reserved
+;; name, k-id included.
+
+(define reserved-names '())
+
+(define reserve-names!
+  (lambda (string)
+    (set! reserved-names (identifiers-of-string string))
+    (set! k-id (first-unreserved-name "k" 1))
+    (set! k-var-exp (var-exp k-id))
+    (set! reserved-names (cons k-id reserved-names))))
+
+(define first-unreserved-name
+  (lambda (s n)
+    (let ((name (string->symbol (string-append s (number->string n)))))
+      (if (memv name reserved-names)
+        (first-unreserved-name s (+ n 1))
+        name))))
+
+(define identifiers-of-string
+  (lambda (string)
+    (let loop ((tokens (just-scan string)))
+      (cond
+        ((null? tokens) '())
+        ((eqv? (sllgen:token->class (car tokens)) 'identifier)
+         (cons (sllgen:token->data (car tokens)) (loop (cdr tokens))))
+        (else (loop (cdr tokens)))))))
+
+(define gensymbol-of-any-name gensymbol)
+
+(define gensymbol
+  (lambda (s)
+    (let ((name (gensymbol-of-any-name s)))
+      (if (memv name reserved-names)
+        (gensymbol s)
+        name))))
+
 (define k-id (gensymbol "k"))
 (define k-var-exp (var-exp k-id))
 (define new-ids
@@ -212,7 +255,7 @@
       (lit-exp (datum) (lit-exp datum))
       (var-exp (id) (var-exp id))
       (else
-        (error 'cps-of-simple-exp
+        (eopl:error 'cps-of-simple-exp
           "Only procedures are simple:~s" exp)))))
 
 ;;; ***** new stuff ******

@@ -174,7 +174,7 @@
                      (args (eval-rands rands env)))
                  (if (procval? proc)
                      (apply-procval proc args)
-                     (error 'eval-expression
+                     (eopl:error 'eval-expression
                             "attempt to apply non-procedure ~s"
                             proc))))
       (letrec-exp (proc-names idss bodies letrec-body)
@@ -206,7 +206,7 @@
   (lambda (prim args)
     (define (check arity)
       (if (not (= arity (length args)))
-          (error 'apply-primitive
+          (eopl:error 'apply-primitive
                  "wrong number of arguments to primitive ~s"
                  prim)))
     (cases primitive prim
@@ -280,7 +280,7 @@
   (lambda (env sym)
     (cases environment env
       (empty-env-record ()
-        (error 'apply-env "no association for symbol ~s" sym))
+        (eopl:error 'apply-env "no association for symbol ~s" sym))
       (extended-env-record (syms vals env)
         (let ((position (env-find-position sym syms)))
           (if (number? position)
@@ -329,7 +329,7 @@
       (closure (ids body env)
         (if (= (length ids) (length args))
             (eval-expression body (extend-env ids args env))
-            (error 'apply-procval
+            (eopl:error 'apply-procval
                    "wrong number of arguments to procedure ~s"
                    ids))))))
 

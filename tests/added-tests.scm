@@ -208,7 +208,7 @@ in begin
 
 (add-test! 'lang8-5print 'throw-non-simple-value
   "letcc j in throw (f 1) to j"
-  '(lambda (k1) (let ((j k1)) (f 1 (lambda (k1) (j k1))))))
+  '(lambda (k1) (let ((j k1)) (f 1 (lambda (k2) (j k2))))))
 
 (add-test! 'lang8-5print 'throw-to-non-simple-continuation
   "letcc j in throw 1 to (g j)"
@@ -218,7 +218,7 @@ in begin
   "letcc j in throw (f 1) to (g j)"
   '(lambda (k1)
      (let ((j k1))
-       (f 1 (lambda (k1) (g j (lambda (v2) (v2 k1))))))))
+       (f 1 (lambda (k2) (g j (lambda (v3) (v3 k2))))))))
 
 (add-test! 'lang8-5print 'throw-inside-an-operand
   "add1(letcc j in throw (f 1) to (g j))"
@@ -226,3 +226,99 @@ in begin
      (let ((k1 (lambda (v1) (k1 (add1 v1)))))
        (let ((j k1))
          (f 1 (lambda (k2) (g j (lambda (v3) (v3 k2)))))))))
+
+;;;;;;;;;;;;;;;; chapter 8, generated names ;;;;;;;;;;;;;;;;
+
+;; A program may use a name the converter would generate (k1, v1). The
+;; converter then takes the next name, so that the program's variable is
+;; not taken for the continuation variable or for a generated one. In
+;; group lang8-4, which 8-4.scm and 8-5print.scm run.
+
+(add-test! 'lang8-4 'free-variable-named-like-the-continuation
+  "(k1 3)"
+  '(lambda (k2) (k1 3 k2)))
+
+(add-test! 'lang8-4 'parameter-named-like-the-continuation
+  "proc(k1) (k1 3)"
+  '(lambda (k2) (k2 (lambda (k1 k2) (k1 3 k2)))))
+
+(add-test! 'lang8-4 'variable-named-like-a-generated-name
+  "(f (v1 x))"
+  '(lambda (k1) (v1 x (lambda (v2) (f v2 k1)))))
+
+;;;;;;;;;;;;;;;; section 7.4, exceptions (7-4.scm) ;;;;;;;;;;;;;;;;
+
+;; A handler that is not a procedure is an error of the interpreter's own.
+
+(add-test! 'lang7-4 'handler-that-is-not-a-procedure
+  "try 1 handle 2" 'error)
+
+;;;;;;;;;;;;;;;; chapter 6, a cast that fails (6-interp.scm) ;;;;;;;;;;;;;;;;
+
+;; The checker accepts a cast down the class hierarchy; the interpreter
+;; reports the object that is not of the class.
+
+(add-typed-test! 'lang6 'cast-to-a-subclass-the-object-is-not "
+class c1 extends object
+  method int initialize() 1
+
+class c2 extends c1
+  method int initialize() 1
+  method int m() 2
+
+send cast new c1() c2 m()"
+  'int 'error)
+
+;;;;;;;;;;;;;;;; section 3.9, errors of the statement language (3-9.scm) ;;;;;;;;;;;;;;;;
+
+;; The interpreter's four errors are reported the way the harness can
+;; catch. The group is judged by its recorded output, which holds the
+;; message of each.
+
+(add-test! 'lang3-9 'variable-with-no-binding
+  "var x; {print(y)}" 'error)
+
+(add-test! 'lang3-9 'apply-a-number
+  "var x; {x = 3; print((x 1))}" 'error)
+
+(add-test! 'lang3-9 'primitive-with-too-many-arguments
+  "var x; {print(add1(1,2))}" 'error)
+
+(add-test! 'lang3-9 'procedure-with-too-many-arguments
+  "var f; {f = proc (x) x; print((f 1 2))}" 'error)
+
+;; The same three programs for the one-pass converter and for the converter
+;; with assignment, each of which builds its own terms.
+
+(add-test! 'lang8-4danvy 'free-variable-named-like-the-continuation
+  "(k1 3)"
+  '(lambda (k2) (k1 3 (lambda (v1) (k2 v1)))))
+
+(add-test! 'lang8-4danvy 'parameter-named-like-the-continuation
+  "proc(k1) (k1 3)"
+  '(lambda (k2)
+     (k2 (lambda (k1 k2) (k1 3 (lambda (v1) (k2 v1)))))))
+
+(add-test! 'lang8-4danvy 'variable-named-like-a-generated-name
+  "(f (v1 x))"
+  '(lambda (k1)
+     (v1 x (lambda (v3) (f v3 (lambda (v2) (k1 v2)))))))
+
+(add-test! 'lang8-5set 'free-variable-named-like-the-continuation
+  "(k1 3)"
+  '(lambda (k2) (derefc k1 (lambda (v1) (v1 3 k2)))))
+
+(add-test! 'lang8-5set 'parameter-named-like-the-continuation
+  "proc(k1) (k1 3)"
+  '(lambda (k2)
+     (k2 (lambda (k1 k2) (derefc k1 (lambda (v1) (v1 3 k2)))))))
+
+(add-test! 'lang8-5set 'variable-named-like-a-generated-name
+  "(f (v1 x))"
+  '(lambda (k1)
+     (derefc f
+       (lambda (v2)
+         (derefc v1
+           (lambda (v4)
+             (derefc x
+               (lambda (v5) (v4 v5 (lambda (v3) (v2 v3 k1)))))))))))

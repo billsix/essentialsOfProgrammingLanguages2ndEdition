@@ -83,10 +83,10 @@ if [ "${EOPL_TREE:-copy}" = upstream ]; then
     )
 else
     groups=(
-        check-harness
+        check-harness check-define-datatype
         check-1 check-2-2 check-2-3 check-2-3-4 check-2-4
         "${harness_groups[@]}"
-        check-fresh-type-4-3 check-fresh-type-4-4 check-8-5
+        check-fresh-type-4-3 check-fresh-type-4-4 check-7-3 check-7-6 check-8-5
     )
 fi
 # Recorded output, per tree: the copy's changes can change what a group prints.

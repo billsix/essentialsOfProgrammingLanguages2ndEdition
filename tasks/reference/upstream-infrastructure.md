@@ -121,6 +121,10 @@ generated names, against a group of its own, `lang8-4danvy`).
 value, and "correct" or "incorrect" on a line of its own. At the end, "no bugs found" or "incorrect answers
 on tests: (…)". The gate (`entrypoint/test.sh`) counts the "test: " and "incorrect" lines.
 
+**`host:value-or-error`**, from this repository's init files and not the book's, calls a procedure and
+gives its value, or `error` if the Scheme system itself raised an error. A check that must survive such an
+error uses it (`tests/check-define-datatype.scm`).
+
 **An expected error** is the outcome `error`. `safely-run-experiment-on-program` swaps `eopl:error-stop` for
 an escape (under `dynamic-wind`), so any `eopl:error` or `sllgen:error` yields `error`, a parse error
 included. An error raised by the Scheme system itself is not caught and ends the run.

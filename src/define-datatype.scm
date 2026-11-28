@@ -521,7 +521,7 @@
   '(begin
      (define-datatype define-datatype:test:alist define-datatype:test:alist?
        (define-datatype:test:anil)
-       (define-datatype:test:apair (head always?) (tail blist?)))
+       (define-datatype:test:apair (head always?) (tail define-datatype:test:blist?)))
      (define-datatype define-datatype:test:blist define-datatype:test:blist?
        (define-datatype:test:bnil)
        (define-datatype:test:bpair (head always?) (tail define-datatype:test:alist?)))
@@ -677,7 +677,7 @@
          (define-datatype:test:gud () "Hello")
          (define-datatype:test:uuuu^^ (foo) "Goodbye")))))
 
-(define do-all-tests
+(define define-datatype:do-all-tests
   (let ((tests (list
                  define-datatype:test0
                  define-datatype:test1
@@ -730,6 +730,6 @@
 
 (define define-datatype:test-all
   (lambda ()
-    (do-all-tests define-datatype:tester)
+    (define-datatype:do-all-tests define-datatype:tester)
     (define-datatype:reset-registries)))
 

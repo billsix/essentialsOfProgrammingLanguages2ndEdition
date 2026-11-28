@@ -54,3 +54,20 @@
 (define check-2-3-4
   (lambda ()
     (added-groups:run '("../tests/check-2-3-4.scm"))))
+
+;; The message of the register machine when a program applies a number;
+;; judged by its recorded output.
+(define check-7-3
+  (lambda ()
+    (added-groups:run '("../tests/check-7-3.scm"))))
+
+;; Logic programming: answers do not depend on variable names.
+(define check-7-6
+  (lambda ()
+    (load "7-6.scm")
+    (added-groups:run '("../tests/check-7-6.scm"))))
+
+;; The examples define-datatype.scm carries for itself.
+(define check-define-datatype
+  (lambda ()
+    (added-groups:run '("../tests/check-define-datatype.scm"))))

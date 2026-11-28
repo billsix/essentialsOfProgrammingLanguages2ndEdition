@@ -161,27 +161,38 @@
                        ids)))
           (subst-in-terms ts (build-subst ids binds)))))))
 
+;; the names in use: the variables of the query's goals, and the names
+;; made so far for the rules tried in answering it.  A name made for a
+;; rule must differ from all of these, or a rule's variable would be
+;; taken for a variable of the query.
+(define used-syms '())
+
+;; called with its goals at the start of each query
+(define start-query!
+  (lambda (goals)
+    (set! used-syms (all-ids-terms goals))))
+
 (define fresh-id/instantiate
-  (let ((used-syms '()))
-    (lambda (ids s)
-      (let ((syms (union used-syms ids)))
-        (letrec
-          ((loop (lambda (n)
-                   (let ((sym (string->symbol
-                                (string-append s
-                                  (number->string n)))))
-                     (if (memv sym syms)
-                         (loop (+ n 1))
-                         (begin
-                           (set! used-syms (cons sym used-syms))
-                           sym))))))
-          (loop 0))))))
+  (lambda (ids s)
+    (let ((syms (union used-syms ids)))
+      (letrec
+        ((loop (lambda (n)
+                 (let ((sym (string->symbol
+                              (string-append s
+                                (number->string n)))))
+                   (if (memv sym syms)
+                       (loop (+ n 1))
+                       (begin
+                         (set! used-syms (cons sym used-syms))
+                         sym))))))
+        (loop 0)))))
 
 
 ;;;;;;;;;;;;;;;; Inference engine ;;;;;;;;;;;;;;;;
 
 (define solve-terms
   (lambda (goals)
+    (start-query! goals)
     (match-terms goals (empty-subst)
       (lambda (subst failure-fk)
         (unparse-terms (subst-in-terms goals subst)))
@@ -190,6 +201,7 @@
 ;;; This is the solution to an exercise
 (define solve-terms  
   (lambda (goals)
+    (start-query! goals)
     (match-terms goals (empty-subst)
       (lambda (subst failure-fk)
         (write (unparse-terms (subst-in-terms goals subst)))

@@ -34,9 +34,9 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
 
 **`make test` is the gate.** It runs the copy (`src/`, `tests/`) under Chez Scheme and then under Gambit Scheme,
 each group in a process of its own: the groups of the book's test harness, two groups judged by their
-recorded output (`test7-6`, `test3-9`; `expected-output/copy/`), this repository's own checks
+recorded output (`test7-6`, `test3-9`, and the check group `check-7-3`; `expected-output/copy/`), this repository's own checks
 (`tests/added-groups.scm`), which cover the files the book's suite leaves out. Its last line per system
-gives the counts: 1051 tests in 37 groups, 965 compared and 86 skipped, as of 2026-11-28. Both systems
+gives the counts: 1103 tests in 40 groups, 1017 compared and 86 skipped, as of 2026-11-28. Both systems
 pass. What Chez 10 needed, and how the gate reads results:
 `tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`.
 
@@ -57,7 +57,7 @@ Open tasks:
    `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`,
    `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`,
    `tasks/archive/2026/11/28/add-tests-for-the-files-that-have-none.md`,
-   `tasks/fix-the-wrong-and-missing-error-messages.md`,
+   `tasks/check-the-number-of-arguments-in-procedure-calls.md` (waits for one answer from him),
    `tasks/readme-table-of-what-to-type-per-chapter.md`.
 2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four options, put off
    by him on 2026-11-28 ("we will deal with that later").

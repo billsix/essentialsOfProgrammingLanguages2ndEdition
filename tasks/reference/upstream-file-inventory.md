@@ -85,8 +85,9 @@ first mostly works, because each file redefines what it needs, with these except
 - After `8-5.scm` is loaded on top of another chapter 8 file, `cps` and `cps-all` are still the earlier
   file's.
 - `7-3.scm`'s seven globals stay bound.
-- The type-name counter of `4-3.scm` and `4-4.scm`, and the name list of `7-6.scm`, carry over from one run
-  to the next, so printed names depend on what ran before.
+- The type-name counter of `4-3.scm` and `4-4.scm` carries over from one run to the next, so printed
+  names depend on what ran before. In `upstream/` the name list of `7-6.scm` does too; the copy starts it
+  afresh for each query.
 
 ## Banners that do not name their file
 

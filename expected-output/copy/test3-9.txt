@@ -50,4 +50,36 @@ correct outcome: #t
 actual outcome:  #t
 correct
 
+test: variable-with-no-binding
+var x; {print(y)}
+Error reported by apply-env:
+no association for symbol y
+correct outcome: error
+actual outcome:  error
+correct
+
+test: apply-a-number
+var x; {x = 3; print((x 1))}
+Error reported by eval-expression:
+attempt to apply non-procedure 3
+correct outcome: error
+actual outcome:  error
+correct
+
+test: primitive-with-too-many-arguments
+var x; {print(add1(1,2))}
+Error reported by apply-primitive:
+wrong number of arguments to primitive (incr-prim)
+correct outcome: error
+actual outcome:  error
+correct
+
+test: procedure-with-too-many-arguments
+var f; {f = proc (x) x; print((f 1 2))}
+Error reported by apply-procval:
+wrong number of arguments to procedure (x)
+correct outcome: error
+actual outcome:  error
+correct
+
 no bugs found

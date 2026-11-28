@@ -1,13 +1,14 @@
 ;;; check-harness.scm -- checks of test-harness.scm: how tests are stored,
 ;;; looked up and compared.
 
-(define check-harness:count-in-group
-  (lambda (group)
-    (let loop ((tests all-tests) (count 0))
-      (cond
-        ((null? tests) count)
-        ((eqv? (test->group (car tests)) group) (loop (cdr tests) (+ count 1)))
-        (else (loop (cdr tests) count))))))
+;; Those of a list of tests that are in a group.
+(define check-harness:in-group
+  (lambda (group tests)
+    (cond
+      ((null? tests) '())
+      ((eqv? (test->group (car tests)) group)
+       (cons (car tests) (check-harness:in-group group (cdr tests))))
+      (else (check-harness:in-group group (cdr tests))))))
 
 ;; Run a procedure on an empty test list, then put the suite back.
 (define check-harness:with-empty-suite
@@ -18,18 +19,26 @@
         (set! all-tests saved)
         value))))
 
-;;; Every test test-suite.scm writes is stored, whatever other groups use
-;;; its name: all 17 of group oop, and the 35 of group lang6 (added-tests.scm
-;;; has one more there).
+;;; test-suite.scm gives fourteen names to a test in group oop and to
+;;; another in group lang6. Both tests of each name are stored.
 
-(check 'suite-keeps-all-of-oop 17
-  (lambda () (check-harness:count-in-group 'oop)))
+(check 'names-used-in-two-groups-keep-both-tests
+  '(2 2 2 2 2 2 2 2 2 2 2 2 2 2)
+  (lambda ()
+    (map (lambda (name) (length (tests-named name)))
+      '(test-self-1 chris-1 for-book-1 odd-even-via-self inherit-1
+        inherit-3 chris-2 for-book-2 sum-leaves
+        create-empty-class create-class-with-method create-object
+        send-msg-1 send-msg-2))))
 
-(check 'suite-keeps-all-of-lang6 36
-  (lambda () (check-harness:count-in-group 'lang6)))
+;;; The two tests of group lang8-4 once both named cps-8 are both stored.
 
-(check 'suite-keeps-both-tests-once-named-cps-8 9
-  (lambda () (check-harness:count-in-group 'lang8-4)))
+(check 'both-tests-once-named-cps-8-are-kept '(1 1)
+  (lambda ()
+    (map (lambda (name)
+           (length
+             (check-harness:in-group 'lang8-4 (tests-named name))))
+      '(cps-8 cps-8-letrec))))
 
 ;;; A test is known by its group and its name.
 

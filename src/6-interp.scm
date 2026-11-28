@@ -116,7 +116,7 @@
           (if (is-subclass? (object->class-name obj) name)
             obj
             (eopl:error 'eval-expression
-              "Can't cast object to type ~s:~%~s"))))
+              "Can't cast object to type ~s:~%~s" name obj))))
 
       (instanceof-exp (exp name)
         (let ((obj (eval-expression exp env)))

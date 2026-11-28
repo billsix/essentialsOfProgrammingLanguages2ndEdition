@@ -276,7 +276,7 @@
               (set! cont old-cont)
               (apply-procval))
             (eopl:error 'eval-expression 
-              "Attempt to apply non-procedure ~s" proc))))
+              "Attempt to apply non-procedure ~s" old-proc))))
       (eval-rator-cont (rands1 old-env old-cont) 
         (let ((proc val))
           (set! rands rands1)
