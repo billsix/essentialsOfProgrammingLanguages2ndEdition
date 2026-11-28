@@ -62,7 +62,7 @@ Three things about the book's files that the gate had to learn:
 
 - **`7-6.scm`** (logic programming) has a `run-all` that prints the answers of its examples; the harness is
   not involved and the book supplies nothing to compare them with. The gate compares the output with a
-  recorded copy, `chez/expected-output/test7-6.txt`, made from Chez's run on 2026-11-28. It guards against a
+  recorded copy, `expected-output/test7-6.txt`, made from Chez's run on 2026-11-28 (Gambit prints the same). It guards against a
   change, and gives a second Scheme system something to agree with; it does not prove the answers right.
 - **`8-5.scm`** has no top-level entry (no `cps-all`) and is not in `all-tests.scm`. Its banner calls it
   "eight-4.scm". The gate only loads it.
@@ -82,5 +82,5 @@ Three things about the book's files that the gate had to learn:
 
 `entrypoint/scheme-versions.sh` prints each one's version and is run at the end of the image build.
 Commands: `bigloo`, `scheme` (Chez), `chibi-scheme`, `csi` (Chicken), `gsi` (Gambit), `gosh` (Gauche),
-`guile3.0`, `kawa`, `racket`, `sscm` (SigScheme, which has no version option). None but Chez has been
-given the book's code yet.
+`guile3.0`, `kawa`, `racket`, `sscm` (SigScheme, which has no version option). Chez and Gambit run the
+book's code; the other eight have not been given it.

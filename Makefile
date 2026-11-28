@@ -1,8 +1,9 @@
 # Makefile -- run the code of "Essentials of Programming Languages", 2nd edition.
 #
 #   make image      build the image (Fedora + every Scheme system Fedora packages)
-#   make test       run the book's whole test suite under Chez Scheme
+#   make test       run all of the book's code under Chez Scheme and under Gambit
 #   make scheme     a Chez Scheme prompt with the book's infrastructure loaded
+#   make gambit     the same with Gambit Scheme
 #   make shell      a bash prompt in the container, repository mounted
 
 .DEFAULT_GOAL := help
@@ -52,10 +53,23 @@ scheme: image ## Chez Scheme prompt with the book's infrastructure loaded; try (
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm -it $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
 		-c 'exec scheme chez/init.scm'
 
+.PHONY: gambit
+gambit: image ## Gambit Scheme prompt with the book's infrastructure loaded; try (load "3-5.scm") (run-all)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm -it $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
+		-c 'exec gsi gambit/init.scm -'
+
 .PHONY: test
-test: image ## Run every group of the book's tests under Chez Scheme; fails if any test fails
+test: test-chez test-gambit ## Run all of the book's code under Chez Scheme and under Gambit; fails if any test fails
+
+.PHONY: test-chez
+test-chez: image ## Run every group of the book's code under Chez Scheme
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
-		-c 'exec bash entrypoint/test.sh'
+		-c 'exec bash entrypoint/test.sh chez'
+
+.PHONY: test-gambit
+test-gambit: image ## Run every group of the book's code under Gambit Scheme
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
+		-c 'exec bash entrypoint/test.sh gambit'
 
 .PHONY: versions
 versions: image ## Print the version of every Scheme system in the image

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 #
-# test.sh -- run all of the book's code under Chez Scheme and report.
+# test.sh -- run all of the book's code under one Scheme system and report.
 #
-# Each group runs in a process of its own (chez/run-group.scm), so a group that
-# stops with an error does not take the others with it. Three kinds of group:
+#   bash entrypoint/test.sh [chez|gambit]        (default: chez)
+#
+# Each group runs in a process of its own (<system>/run-group.scm), so a group
+# that stops with an error does not take the others with it. Three kinds of
+# group:
 #
 #   test...     a group of upstream/all-tests.scm: chapter files plus their
 #               tests in the book's test harness. The book's driver ends by
@@ -14,7 +17,7 @@
 #   output      test7-6: the logic-programming examples of section 7.6 print
 #               their answers and the book gives the harness nothing to compare
 #               them with. It passes when its output is the recorded one,
-#               chez/expected-output/test7-6.txt.
+#               expected-output/test7-6.txt (the same under both systems).
 #   load:FILE   a file all-tests.scm does not cover (chapters 1 and 2, and
 #               8-5.scm, which has no top-level entry). It passes when it loads
 #               without an error. 2-3-4.scm is loaded after 2-3-2.scm, whose
@@ -23,6 +26,23 @@
 # Run from the repository root (the Makefile does). Logs: $TEST_LOG_DIR, one
 # file per group (default: a fresh temporary directory, named at the end).
 set -uo pipefail
+
+system="${1:-chez}"
+# run_group GROUP: run one group under the chosen system, output on stdout.
+case "$system" in
+    chez)
+        run_group() { scheme --script chez/run-group.scm "$1"; }
+        ;;
+    gambit)
+        # gsi takes further arguments as files to load, so the group travels in
+        # the environment.
+        run_group() { EOPL_GROUP="$1" gsi gambit/run-group.scm; }
+        ;;
+    *)
+        echo "usage: test.sh [chez|gambit]" >&2
+        exit 2
+        ;;
+esac
 
 # The groups of upstream/all-tests.scm's do-all-tests, in its order, then the
 # files it leaves out.
@@ -38,7 +58,7 @@ groups=(
     test8-4 test8-4danvy test8-5print test8-5set
     load:8-5.scm
 )
-expected_output=chez/expected-output
+expected_output=expected-output
 
 log_dir="${TEST_LOG_DIR:-$(mktemp -d)}"
 mkdir -p "$log_dir"
@@ -48,7 +68,7 @@ total=0
 printf '%-28s %6s %9s  %s\n' group tests incorrect result
 for group in "${groups[@]}"; do
     log="$log_dir/${group//[:,]/_}.log"
-    scheme --script chez/run-group.scm "$group" >"$log" 2>&1 </dev/null
+    run_group "$group" >"$log" 2>&1 </dev/null
     exit_code=$?
     tests="$(grep -c '^test: ' "$log")"
     incorrect="$(grep -c '^incorrect$' "$log")"
@@ -73,5 +93,5 @@ for group in "${groups[@]}"; do
     case "$result" in FAIL*) status=1 ;; *) ;; esac
     printf '%-28s %6s %9s  %s\n' "$group" "$tests" "$incorrect" "$result"
 done
-echo "$total tests in ${#groups[@]} groups; logs in $log_dir"
+echo "$system: $total tests in ${#groups[@]} groups; logs in $log_dir"
 exit $status

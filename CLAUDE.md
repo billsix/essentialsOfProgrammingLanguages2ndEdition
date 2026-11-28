@@ -17,21 +17,23 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
 - **`tasks/`** — task documents (`tasks/*.md`), reference documents (`tasks/reference/`), archived tasks
   (`tasks/archive/<YYYY>/<MM>/<DD>/`) and one-off scripts (`tasks/adhoc/<task>/`).
 - **`chez/`** — what current Chez Scheme needs in front of the authors' code: `init.scm` (load this, not
-  `upstream/chez-init.scm` directly), `run-group.scm` (runs one test group and exits) and
-  `expected-output/` (the recorded output of section 7.6's examples).
+  `upstream/chez-init.scm` directly) and `run-group.scm` (runs one test group and exits).
+- **`gambit/`** — the same two files for Gambit Scheme, for which the authors have no init file.
+- **`expected-output/`** — the recorded output of section 7.6's examples, the same under both systems.
 - **`Dockerfile`, `Makefile`, `entrypoint/`** — the container: Fedora 45 with every Scheme system Fedora
-  packages. `make image`, `make test` (the gate), `make scheme` (a Chez prompt with the book's
-  infrastructure loaded), `make shell`, `make versions`.
+  packages. `make image`, `make test` (the gate; `test-chez` and `test-gambit` are its halves), `make scheme`
+  and `make gambit` (a Chez or Gambit prompt with the book's infrastructure loaded), `make shell`,
+  `make versions`.
 
-**`make test` is the gate.** It runs all of the book's code under Chez Scheme, each group in a process of
-its own: the 27 groups of the book's test harness (820 tests), the examples of section 7.6 against their
-recorded output, and a plain load of the nine files that have no tests. It passes as of 2026-11-28. What
-Chez 10 needed, and how the gate reads results: `tasks/reference/chez-scheme-notes.md`.
+**`make test` is the gate.** It runs all of the book's code under Chez Scheme and then under Gambit Scheme,
+each group in a process of its own: the 27 groups of the book's test harness (820 tests), the examples of section 7.6 against their
+recorded output, and a plain load of the nine files that have no tests. Both systems pass as of 2026-11-28.
+What Chez 10 needed, and how the gate reads results: `tasks/reference/chez-scheme-notes.md`; what Gambit
+needed: `tasks/reference/gambit-scheme-notes.md`.
 
-The open tasks, in the order they are meant to be done:
+The open task:
 
-1. `tasks/support-gambit-scheme.md` — run the same under Gambit Scheme.
-2. `tasks/audit-the-source-code.md` — a full audit of the code.
+1. `tasks/audit-the-source-code.md` — a full audit of the code.
 
 Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-licence.md`.
 
@@ -53,7 +55,7 @@ Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-lic
 - **Init files, one per Scheme system:** `chez-init.scm`, `pltscheme-init.scm`, `larceny-init.scm`,
   `scheme48-init.scm`, `scm-init.scm`. Each loads the infrastructure and adapts pretty-printing and error
   handling. The README says the code was tested on Chez Scheme 6.1, Scheme 48 0.36, Larceny 0.50 and PLT
-  Scheme 103. **There is no init file for Gambit.**
+  Scheme 103. They have no init file for Gambit; this repository's is `gambit/init.scm`.
 - **Running the tests:** load an init file, then `all-tests.scm`, then call `(do-all-tests)`. It loads each
   chapter file (or group) in turn and runs that chapter's tests (`run-all`, `check-all`, `interpret-all`,
   `translate-all`, `cps-all`). Its last line, "no bugs found", is printed whatever happened, so
@@ -70,9 +72,7 @@ Scheme**, the maintainer's favourite, is the follow-up task. The image is to car
 Fedora 45 packages (`chez-scheme` 10.3.0, `gambit-c` 4.9.7, `guile30`, `racket`, `chicken`, `gauche`,
 `chibi-scheme`, `bigloo`, `kawa`, `sigscheme`; Scheme 48, which the authors also tested, is not packaged).
 
-What is known about Gambit and the book's macros (its manual ties `define-syntax` to the `-:s` runtime
-option, and macros to `include` instead of `load`) is in `tasks/support-gambit-scheme.md`. Only Chez Scheme
-has been given the book's code so far.
+Both run all of the book's code (2026-11-28). The other eight systems in the image have not been given it.
 
 ## Licence
 
@@ -92,5 +92,5 @@ code.
 The maintainer's cross-project conventions apply (task documents, reference documents, staging without
 committing, containerized builds from a `Dockerfile` and a `Makefile` of `podman run` targets).
 Repo-specific: do not edit `upstream/`; a Scheme system's adjustments live in a folder named for it
-(`chez/`); the image and the in-container path are named for the repository,
+(`chez/`, `gambit/`); the image and the in-container path are named for the repository,
 `essentialsofprogramminglanguages2ndedition`.
