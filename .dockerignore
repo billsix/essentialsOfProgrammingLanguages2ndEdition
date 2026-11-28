@@ -1,0 +1,6 @@
+# The Dockerfile takes only the three install scripts it bind-mounts; nothing
+# else in the repository belongs in the build context.
+*
+!entrypoint/01-install-base.sh
+!entrypoint/02-install-schemes.sh
+!entrypoint/scheme-versions.sh

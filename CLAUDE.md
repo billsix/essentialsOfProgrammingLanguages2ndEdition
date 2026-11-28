@@ -16,14 +16,22 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
   adapt it to each system.
 - **`tasks/`** — task documents (`tasks/*.md`), reference documents (`tasks/reference/`), archived tasks
   (`tasks/archive/<YYYY>/<MM>/<DD>/`) and one-off scripts (`tasks/adhoc/<task>/`).
+- **`chez/`** — what current Chez Scheme needs in front of the authors' code: `init.scm` (load this, not
+  `upstream/chez-init.scm` directly), `run-group.scm` (runs one test group and exits) and
+  `expected-output/` (the recorded output of section 7.6's examples).
+- **`Dockerfile`, `Makefile`, `entrypoint/`** — the container: Fedora 45 with every Scheme system Fedora
+  packages. `make image`, `make test` (the gate), `make scheme` (a Chez prompt with the book's
+  infrastructure loaded), `make shell`, `make versions`.
 
-There is no build system yet: no `Dockerfile`, no `Makefile`, and nothing has been run. The open tasks, in
-the order they are meant to be done:
+**`make test` is the gate.** It runs all of the book's code under Chez Scheme, each group in a process of
+its own: the 27 groups of the book's test harness (820 tests), the examples of section 7.6 against their
+recorded output, and a plain load of the nine files that have no tests. It passes as of 2026-11-28. What
+Chez 10 needed, and how the gate reads results: `tasks/reference/chez-scheme-notes.md`.
 
-1. `tasks/run-the-code-in-a-scheme-container.md` — the container and `Makefile`, running the code and its
-   tests with Chez Scheme.
-2. `tasks/support-gambit-scheme.md` — the same with Gambit Scheme.
-3. `tasks/audit-the-source-code.md` — a full audit of the code, once it runs.
+The open tasks, in the order they are meant to be done:
+
+1. `tasks/support-gambit-scheme.md` — run the same under Gambit Scheme.
+2. `tasks/audit-the-source-code.md` — a full audit of the code.
 
 Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-licence.md`.
 
@@ -48,7 +56,11 @@ Beside them, blocking none: `tasks/decide-how-to-handle-the-missing-upstream-lic
   Scheme 103. **There is no init file for Gambit.**
 - **Running the tests:** load an init file, then `all-tests.scm`, then call `(do-all-tests)`. It loads each
   chapter file (or group) in turn and runs that chapter's tests (`run-all`, `check-all`, `interpret-all`,
-  `translate-all`, `cps-all`).
+  `translate-all`, `cps-all`). Its last line, "no bugs found", is printed whatever happened, so
+  this repository's gate does not use it.
+- **Not in the README:** `2-3-4.scm` needs `2-3-2.scm` loaded first; `8-5.scm` has no top-level entry and no
+  tests; the chapter 1 and 2 files have no tests; `7-6.scm` prints its examples' answers without checking
+  them.
 
 ## Scheme system
 
@@ -59,8 +71,8 @@ Fedora 45 packages (`chez-scheme` 10.3.0, `gambit-c` 4.9.7, `guile30`, `racket`,
 `chibi-scheme`, `bigloo`, `kawa`, `sigscheme`; Scheme 48, which the authors also tested, is not packaged).
 
 What is known about Gambit and the book's macros (its manual ties `define-syntax` to the `-:s` runtime
-option, and macros to `include` instead of `load`) is in `tasks/support-gambit-scheme.md`. Nothing has been
-run yet under any system.
+option, and macros to `include` instead of `load`) is in `tasks/support-gambit-scheme.md`. Only Chez Scheme
+has been given the book's code so far.
 
 ## Licence
 
@@ -78,5 +90,7 @@ code.
 ## Conventions
 
 The maintainer's cross-project conventions apply (task documents, reference documents, staging without
-committing, containerized builds from a `Dockerfile` and a `Makefile` of `podman run` targets). Nothing
-repo-specific has been decided beyond "do not edit `upstream/`".
+committing, containerized builds from a `Dockerfile` and a `Makefile` of `podman run` targets).
+Repo-specific: do not edit `upstream/`; a Scheme system's adjustments live in a folder named for it
+(`chez/`); the image and the in-container path are named for the repository,
+`essentialsofprogramminglanguages2ndedition`.
