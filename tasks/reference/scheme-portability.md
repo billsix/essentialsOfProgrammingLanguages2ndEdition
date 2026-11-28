@@ -5,6 +5,10 @@ the ten systems in the image did with it on 2026-11-28. Read it before adding a 
 Scheme and Gambit, the two the gate uses, have their own notes: `tasks/reference/chez-scheme-notes.md` and
 `tasks/reference/gambit-scheme-notes.md`.
 
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
 ## What the code assumes
 
 - **One mutable top-level namespace, with names resolved when a form runs.** Chapter files use a predicate

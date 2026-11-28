@@ -4,11 +4,15 @@
 #
 #   bash entrypoint/test.sh [chez|gambit]        (default: chez)
 #
+# Which tree it runs is the init files' choice, from the environment variable
+# EOPL_TREE: the copy in src/ and tests/ (the default), or the authors' files
+# as imported with EOPL_TREE=upstream.
+#
 # Each group runs in a process of its own (<system>/run-group.scm), so a group
 # that stops with an error does not take the others with it. Three kinds of
 # group:
 #
-#   test...     a group of upstream/all-tests.scm: chapter files plus their
+#   test...     a group of all-tests.scm: chapter files plus their
 #               tests in the book's test harness. The book's driver ends by
 #               printing "no bugs found" whatever happened, so the verdict
 #               comes from the harness's own lines: the group passes when its
@@ -19,9 +23,9 @@
 #               them with. It passes when its output is the recorded one,
 #               expected-output/test7-6.txt (the same under both systems).
 #   load:FILE   a file all-tests.scm does not cover (chapters 1 and 2, and
-#               8-5.scm, which has no top-level entry). It passes when it loads
-#               without an error. 2-3-4.scm is loaded after 2-3-2.scm, whose
-#               list-find-position it uses.
+#               8-5.scm, whose entries run and test-all compare nothing). It
+#               passes when it loads without an error. 2-3-4.scm is loaded
+#               after 2-3-2.scm, whose list-find-position it uses.
 #
 # Run from the repository root (the Makefile does). Logs: $TEST_LOG_DIR, one
 # file per group (default: a fresh temporary directory, named at the end).
@@ -44,8 +48,8 @@ case "$system" in
         ;;
 esac
 
-# The groups of upstream/all-tests.scm's do-all-tests, in its order, then the
-# files it leaves out.
+# The groups of all-tests.scm's do-all-tests, in its order, with the files it
+# leaves out.
 groups=(
     load:1.scm
     load:2-2-1.scm load:2-2-2.scm load:2-3-2.scm load:2-3-3.scm load:2-3-2.scm,2-3-4.scm load:2-4.scm
@@ -93,5 +97,5 @@ for group in "${groups[@]}"; do
     case "$result" in FAIL*) status=1 ;; *) ;; esac
     printf '%-28s %6s %9s  %s\n' "$group" "$tests" "$incorrect" "$result"
 done
-echo "$system: $total tests in ${#groups[@]} groups; logs in $log_dir"
+echo "$system, ${EOPL_TREE:-copy} tree: $total tests in ${#groups[@]} groups; logs in $log_dir"
 exit $status

@@ -6,6 +6,10 @@ which is not edited. Written 2026-11-28 from a full read of the files (the revie
 `tasks/review/2026/11/28/repo-review.md` holds the defects found on the way; a few that change how to use
 the code are repeated here).
 
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
 ## `sllgen.scm`: the scanner and LL(1) parser generator (2,310 lines)
 
 **Entry points (lines 44-161).** All take `(scanner-spec grammar)` except the last.

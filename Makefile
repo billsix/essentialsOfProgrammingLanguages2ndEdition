@@ -2,6 +2,7 @@
 #
 #   make image      build the image (Fedora + every Scheme system Fedora packages)
 #   make test       run all of the book's code under Chez Scheme and under Gambit
+#   make test-upstream   the same for the authors' files as imported (upstream/)
 #   make scheme     a Chez Scheme prompt with the book's infrastructure loaded
 #   make gambit     the same with Gambit Scheme
 #   make shell      a bash prompt in the container, repository mounted
@@ -70,6 +71,15 @@ test-chez: image ## Run every group of the book's code under Chez Scheme
 test-gambit: image ## Run every group of the book's code under Gambit Scheme
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
 		-c 'exec bash entrypoint/test.sh gambit'
+
+.PHONY: test-upstream
+test-upstream: image ## Run the same gate on the authors' files as imported (upstream/), under both systems
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(RUN_FLAGS) -e EOPL_TREE=upstream $(CONTAINER_NAME) /usr/local/bin/shell.sh \
+		-c 'status=0; bash entrypoint/test.sh chez || status=1; bash entrypoint/test.sh gambit || status=1; exit $$status'
+
+.PHONY: diff-upstream
+diff-upstream: ## List which files of src/ and tests/ differ from their originals in upstream/ (runs on the host)
+	bash tools/diff-against-upstream.sh
 
 .PHONY: versions
 versions: image ## Print the version of every Scheme system in the image

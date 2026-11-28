@@ -6,6 +6,10 @@ definitions it holds, what must be loaded before it, how to try it at the prompt
 2026-11-28 from a full read of the files. The infrastructure files are in
 `tasks/reference/upstream-infrastructure.md`.
 
+> Line numbers and paths here are those of `upstream/`. The copy in `src/` and `tests/` has the same
+> files; once a file there has been changed (`tasks/reference/changes-from-upstream.md`), cite it by
+> procedure name, not by these line numbers.
+
 ## Chapters 1 and 2: definitions, no language, no tests
 
 | File | Holds | Needs first |

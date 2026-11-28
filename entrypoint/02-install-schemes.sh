@@ -2,9 +2,9 @@
 #
 # 02-install-schemes.sh -- install every Scheme system Fedora packages.
 #
-# The book's code is run with Chez Scheme (the authors tested it and ship an
-# init file for it). The others are here so a result can be compared across
-# systems, and Gambit because supporting it is this project's next task.
+# The gate runs the book's code with Chez Scheme (the authors tested it and
+# ship an init file for it) and with Gambit. The others are here so a result
+# can be compared across systems.
 # The list is the one place to read which systems the image carries; each
 # line names the command the package installs.
 #

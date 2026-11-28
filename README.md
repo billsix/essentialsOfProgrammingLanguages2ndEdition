@@ -1,9 +1,14 @@
 # Essentials of Programming Languages, 2nd edition: the book's code
 
 The Scheme code of *Essentials of Programming Languages*, second edition (Friedman, Wand and Haynes, MIT
-Press, 2001), kept to run and study. The authors' files are in [`upstream/`](upstream/), unmodified, as
-published at <https://www.ccs.neu.edu/home/wand/eopl/mirror/>; their own notes are
-[`upstream/README`](upstream/README).
+Press, 2001), kept to run and study.
+
+- [`upstream/`](upstream/): the authors' files, unmodified, as published at
+  <https://www.ccs.neu.edu/home/wand/eopl/mirror/>; their own notes are [`upstream/README`](upstream/README).
+- [`src/`](src/) and [`tests/`](tests/): a copy of those files that this repository corrects. Every
+  difference from the authors' text, with its reason, is in
+  [`tasks/reference/changes-from-upstream.md`](tasks/reference/changes-from-upstream.md). The commands
+  below run the copy.
 
 ## Run it
 
@@ -14,6 +19,8 @@ make scheme     # [HOST] a Chez Scheme prompt with the book's infrastructure loa
 make gambit     # [HOST] the same with Gambit Scheme
 make shell      # [HOST] a bash prompt in the container, repository mounted
 make versions   # [HOST] print the version of each Scheme system in the image
+make test-upstream  # [HOST] run the same tests on the authors' unmodified files
+make diff-upstream  # [HOST] list which files of the copy differ from the authors'
 ```
 
 At either prompt, load a chapter's file and run a program in the language it defines:
@@ -34,5 +41,6 @@ At either prompt, load a chapter's file and run a program in the language it def
 
 ## Licence
 
-The code in `upstream/` is the authors'. They state no licence for it; what is known is in
+The code in `upstream/` is the authors', and `src/` and `tests/` are copies of it with corrections. The
+authors state no licence for it; what is known is in
 [`tasks/reference/upstream-code-licence.md`](tasks/reference/upstream-code-licence.md).

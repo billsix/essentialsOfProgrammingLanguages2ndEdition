@@ -4,7 +4,7 @@
 ;;;     scheme --script chez/run-group.scm load:2-unify.scm
 ;;;     scheme --script chez/run-group.scm load:2-3-2.scm,2-3-4.scm
 ;;;
-;;; A group named test... is one of the procedures upstream/all-tests.scm
+;;; A group named test... is one of the procedures all-tests.scm
 ;;; defines (test3-5, test4-2, test6, ...): it loads its chapter files and runs
 ;;; their tests. A group named load:FILE[,FILE...] only loads those files, in
 ;;; order, for the files of the book that all-tests.scm does not cover. An error while loading or
@@ -13,7 +13,7 @@
 ;;; first one.
 
 (load "chez/init.scm")
-(load "all-tests.scm")
+(load (string-append eopl-tree:tests-folder "all-tests.scm"))
 
 (define run-group:load-prefix "load:")
 

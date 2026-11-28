@@ -1,8 +1,8 @@
 ;;; gambit/init.scm -- load the book's infrastructure into Gambit Scheme.
 ;;;
 ;;; Start Gambit in the repository's root and load this file; it leaves the
-;;; current directory at upstream/, where the book's files load each other by
-;;; relative name:
+;;; current directory at the folder of the chapter files, which load each other
+;;; by relative name:
 ;;;
 ;;;     gsi gambit/init.scm -          ; then, at the prompt: (load "3-5.scm") (run-all)
 ;;;
@@ -10,7 +10,17 @@
 ;;; upstream/chez-init.scm does, and supplies the one thing Gambit does
 ;;; differently from the systems they tested.
 
-(current-directory "upstream")
+;;; 0. Which tree: upstream/ (the authors' files as imported, one folder) when
+;;; the environment variable EOPL_TREE is "upstream"; otherwise the copy this
+;;; repository edits, src/ for the infrastructure and chapter files and tests/
+;;; for the test harness, suite and driver. See chez/init.scm.
+
+;; The folder of the test files, as a prefix relative to the chapter files'
+;; folder, which becomes the current directory.
+(define eopl-tree:tests-folder
+  (if (equal? (getenv "EOPL_TREE" #f) "upstream")
+      (begin (current-directory "upstream") "")
+      (begin (current-directory "src") "../tests/")))
 
 ;;; 1. Macros must outlive the file that defines them.
 ;;;
@@ -45,8 +55,8 @@
 
 (load "sllgen.scm")
 (load "define-datatype.scm")
-(load "test-harness.scm")
-(load "test-suite.scm")
+(load (string-append eopl-tree:tests-folder "test-harness.scm"))
+(load (string-append eopl-tree:tests-folder "test-suite.scm"))
 
 ;;; 3. Batch behaviour, as in chez/init.scm: record every wrong answer and go
 ;;; on, and make an eopl:error raised outside a test a Gambit error.
