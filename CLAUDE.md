@@ -23,42 +23,47 @@ it. The repository is github.com/billsix/essentialsOfProgrammingLanguages2ndEdit
   their originals.
 - **`tasks/`** — task documents (`tasks/*.md`), reference documents (`tasks/reference/`), archived tasks
   (`tasks/archive/<YYYY>/<MM>/<DD>/`) and one-off scripts (`tasks/adhoc/<task>/`).
-- **`chez/`** — what current Chez Scheme needs in front of the authors' code: `init.scm` (load this, not
-  `upstream/chez-init.scm` directly) and `run-group.scm` (runs one test group and exits).
+- **`chez/`** — what current Chez Scheme needs in front of the book's code: `init.scm` (load this, not
+  `upstream/chez-init.scm`; it chooses the tree, the copy unless `EOPL_TREE=upstream`) and `run-group.scm`
+  (runs one test group and exits).
 - **`gambit/`** — the same two files for Gambit Scheme, for which the authors have no init file.
-- **`expected-output/`** — the recorded output of section 7.6's examples, the same under both systems.
+- **`expected-output/copy/`, `expected-output/upstream/`** — the recorded output of the groups the gate
+  judges that way, per tree, each the same under both systems.
 - **`Dockerfile`, `Makefile`, `entrypoint/`** — the container: Fedora 45 with every Scheme system Fedora
-  packages. `make image`, `make test` (the gate; `test-chez` and `test-gambit` are its halves), `make scheme`
-  and `make gambit` (a Chez or Gambit prompt with the book's infrastructure loaded), `make shell`,
-  `make versions`.
+  packages. `make image`, `make test` (the gate; `test-chez` and `test-gambit` are its halves),
+  `make test-upstream`, `make diff-upstream`, `make scheme` and `make gambit` (a Chez or Gambit prompt with
+  the book's infrastructure loaded), `make shell`, `make versions`.
 
-**`make test` is the gate.** It runs the copy (`src/`, `tests/`) under Chez Scheme and then under Gambit Scheme,
-each group in a process of its own: the groups of the book's test harness, two groups judged by their
-recorded output (`test7-6`, `test3-9`, and the check group `check-7-3`; `expected-output/copy/`), this repository's own checks
-(`tests/added-groups.scm`), which cover the files the book's suite leaves out. Its last line per system
-gives the counts: 1103 tests in 40 groups, 1017 compared and 86 skipped, as of 2026-11-28. Both systems
-pass. What Chez 10 needed, and how the gate reads results:
-`tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`.
+**`make test` is the gate.** It runs the copy (`src/`, `tests/`) under Chez Scheme and then under Gambit
+Scheme, each group in a process of its own:
+
+- the groups of the book's test harness (`tests/all-tests.scm`), which run the book's tests
+  (`tests/test-suite.scm`) and this repository's additions to them (`tests/added-tests.scm`);
+- this repository's own checks (`tests/added-groups.scm`, `tests/check-*.scm`), which cover what the book's
+  suite leaves out: chapters 1 and 2, `8-5.scm`, the harness, `define-datatype.scm`'s own examples, and
+  the fixes that need a fresh process;
+- three groups judged by their recorded output (`test7-6`, `test3-9`, `check-7-3`).
+
+Its last line per system gives the counts: 1103 tests in 40 groups, 1017 compared and 86 skipped, as of
+2026-11-28. Both systems pass. What Chez 10 needed, and how the gate reads results:
+`tasks/reference/chez-scheme-notes.md`; what Gambit needed: `tasks/reference/gambit-scheme-notes.md`; how to
+add a test: `tasks/reference/upstream-infrastructure.md` ("What this repository adds in `tests/`").
 
 `make test-upstream` runs the same gate on `upstream/` (the init files choose the tree from the
 environment variable `EOPL_TREE`). It is not part of `make test`: the original cannot change, so it needs
 running only when the image's Scheme systems change.
 
 **Latest review:** `tasks/review/2026/11/28/repo-review.md` (a frozen record; act on it through tasks
-that cite its sections). It found defects in the authors' code. Those fixed in the copy so far are
-listed, with what was left alone, in `tasks/reference/changes-from-upstream.md`.
-
-**Decided 2026-11-28 (William Emerison Six <billsix@gmail.com>):** `upstream/` stays as imported, and the
-defects are fixed in the copy under `src/` and `tests/`.
+that cite its sections). It found defects in the authors' code. **Decided 2026-11-28 (William Emerison
+Six <billsix@gmail.com>):** `upstream/` stays as imported, and the defects are fixed in the copy. All but
+one are fixed (2026-11-28); each fix, and what was left alone, is in
+`tasks/reference/changes-from-upstream.md`, and the six tasks that did the work are in
+`tasks/archive/2026/11/28/`.
 
 Open tasks:
 
-1. The five that fix the copy, in this order:
-   `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`,
-   `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`,
-   `tasks/archive/2026/11/28/add-tests-for-the-files-that-have-none.md`,
-   `tasks/check-the-number-of-arguments-in-procedure-calls.md` (waits for one answer from him),
-   `tasks/readme-table-of-what-to-type-per-chapter.md`.
+1. `tasks/check-the-number-of-arguments-in-procedure-calls.md` — blocked on one answer from the
+   maintainer: whether the book sets that check as an exercise.
 2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four options, put off
    by him on 2026-11-28 ("we will deal with that later").
 3. Three research tasks about other books' code, each for a repository of its own:
@@ -127,7 +132,9 @@ is CC BY-NC 3.0; Racket's `eopl` package is Apache-2.0 or MIT) and the maintaine
 `tasks/reference/upstream-code-licence.md`; the choice among them is the task
 `tasks/decide-how-to-handle-the-missing-upstream-licence.md`. Until he decides: `upstream/` stays unmodified
 with its origin stated, the repository has no `LICENSE` file, and no file claims rights over the authors'
-code.
+code. The copy in `src/` and `tests/` is a modified version of that code, published by the maintainer's
+decision before the question is settled; `tasks/reference/changes-from-upstream.md` is the list of
+modifications to show the authors.
 
 **If something in the authors' code looks wrong, tell the maintainer, and never change `upstream/`.**
 A fix goes in the copy (`src/`, `tests/`), through a task (2026-11-28).
