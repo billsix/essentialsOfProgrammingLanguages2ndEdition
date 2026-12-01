@@ -44,8 +44,14 @@ shell: image ## Interactive bash in the container (repository at /$(CONTAINER_NA
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm -it $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh
 
 .PHONY: shell-exec
-shell-exec: image ## Run a script or command in the container (no TTY): make shell-exec SCRIPT=path | CMD='...'
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
+shell-exec: ## Run a script or command in the container (no TTY): make shell-exec SCRIPT=path | CMD='...'
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."'; exit 2; }
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh \
 		-c '$(if $(CMD),$(CMD),exec bash $(SCRIPT))'
 
