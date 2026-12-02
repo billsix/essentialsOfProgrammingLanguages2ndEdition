@@ -23,3 +23,10 @@ RUN --mount=type=bind,source=entrypoint/scheme-versions.sh,target=/usr/local/bin
     /usr/local/bin/scheme-versions.sh
 
 CMD ["bash"]
+
+# mdformat, the Markdown formatter `make format-markdown` runs (entrypoint/format-markdown.sh),
+# in its own pinned venv: github.com/billsix/runClaudeInContainer
+# tasks/reference/soft-line-length.md.
+RUN --mount=type=bind,source=entrypoint/install-mdformat.sh,target=/usr/local/bin/install-mdformat.sh \
+    --mount=type=bind,source=entrypoint/mdformat-requirements.txt,target=/usr/local/bin/mdformat-requirements.txt \
+    /usr/local/bin/install-mdformat.sh
