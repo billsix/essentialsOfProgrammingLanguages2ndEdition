@@ -1,8 +1,11 @@
 # Decide how the repository handles the authors' code, which has no stated licence
 
 **Status:** proposed — needs the maintainer's choice among four options; put off by him on 2026-11-28
+
 **Priority:** 5 (it blocks no task; the maintainer chose to start the edited copy before settling it)
+
 **Difficulty:** 2 for options 1, 3 and 4; 4 for option 2 (a fetch script and a changed layout)
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a follow up task with those 4
 options. I want to be in compliance, but I highly doubt they will have a problem with the extra stuff I'm
 doing to make an environment")

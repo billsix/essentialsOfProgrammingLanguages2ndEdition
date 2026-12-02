@@ -2,9 +2,12 @@
 
 **Done:** 2026-11-28, except one defect split off to
 `tasks/check-the-number-of-arguments-in-procedure-calls.md`
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §4.2 F1
+
 **Followed:** the four tasks archived beside this one on 2026-11-28 (the copy, the test suite, the wrong
 answers, the untested files).
 

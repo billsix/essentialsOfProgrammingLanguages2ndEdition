@@ -1,8 +1,10 @@
 # Audit the book's source code, once it runs
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a second task, for after that's
 done, to do a full repo audit of the source code")
+
 **Followed:** `tasks/archive/2026/11/28/run-the-code-in-a-scheme-container.md` and
 `tasks/archive/2026/11/28/support-gambit-scheme.md`.
 

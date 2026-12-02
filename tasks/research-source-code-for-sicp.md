@@ -1,8 +1,11 @@
 # Find out what source code exists for *Structure and Interpretation of Computer Programs*
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 5
+
 **Difficulty:** 3 (reading and a few trial runs; the licence question may not have a clean answer)
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a task to research the same for structure and interpretation of computer programs")
 
 ## BLUF

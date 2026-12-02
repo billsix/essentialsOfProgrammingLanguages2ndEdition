@@ -1,9 +1,12 @@
 # README: a table of what to type for each chapter
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §3 F6
+
 **Followed:** the five tasks archived beside this one on 2026-11-28, so the table shows the code as fixed.
 
 ## Why

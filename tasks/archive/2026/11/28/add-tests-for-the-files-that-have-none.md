@@ -1,9 +1,12 @@
 # Add tests for the chapter files that have none
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §2.2, §5.2, §6.5 F3, F4
+
 **Followed:** `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md` and
 `tasks/archive/2026/11/28/fix-the-defects-that-give-wrong-answers.md`.
 

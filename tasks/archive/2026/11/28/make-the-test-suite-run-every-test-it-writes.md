@@ -1,9 +1,12 @@
 # Make the test suite run every test it writes, and compare every answer
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §2.3, §4.2, §5.1, §6.1, §6.2, §6.3, §6.4 F1, F4
+
 **Followed:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md`.
 
 ## Why

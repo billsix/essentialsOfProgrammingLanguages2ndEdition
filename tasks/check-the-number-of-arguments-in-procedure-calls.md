@@ -1,10 +1,14 @@
 # Check the number of arguments in procedure calls, in the interpreters of chapters 3 to 5
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Created:** 2026-11-28, split from `tasks/archive/2026/11/28/fix-the-wrong-and-missing-error-messages.md`,
 whose other seven defects are fixed.
+
 **Source:** tasks/review/2026/11/28/repo-review.md §4.2.7 F1
 
 ## BLUF

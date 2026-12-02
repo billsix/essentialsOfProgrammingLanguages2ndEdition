@@ -1,10 +1,13 @@
 # Copy the authors' code into `src/` and `tests/`, so it can be edited while `upstream/` stays as imported
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a task to make a copy of the source
 code so that upstream stays the same. maybe 'src', 'tests', etc. Then, we can edit the code as we see fit.
 I know I will still need to ask upstream copyright holders. I will deal with that later.")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §1.2, §2.1, §4.1, §4.2, §6.1 F1, F3
+
 **Go-ahead:** William Emerison Six <billsix@gmail.com>, 2026-11-28, for this task and the five that depend
 on it, with leave to commit on a branch.
 

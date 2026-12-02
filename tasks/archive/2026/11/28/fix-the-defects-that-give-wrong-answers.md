@@ -1,9 +1,12 @@
 # Fix the five defects in the book's code that give wrong answers
 
 **Done:** 2026-11-28
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "absolutely, write tasks for work after we
 have copied the code to our folders")
+
 **Source:** tasks/review/2026/11/28/repo-review.md §4.1, §6.6 F1
+
 **Followed:** `tasks/archive/2026/11/28/copy-the-authors-code-into-editable-folders.md` and
 `tasks/archive/2026/11/28/make-the-test-suite-run-every-test-it-writes.md`.
 

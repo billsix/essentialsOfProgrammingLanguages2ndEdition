@@ -1,8 +1,11 @@
 # Find out whether source code exists for *The Little Schemer*, *The Seasoned Schemer* and *The Reasoned Schemer*
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 5
+
 **Difficulty:** 3 (reading and a few trial runs; the licence question may not have a clean answer)
+
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "make a task to see if there is source code for the little schemer, the seasoned schemer, and the reasoned schemer, so that we can make a similar git repository … I'd want 1 repo for the combination of those 3")
 
 ## BLUF
