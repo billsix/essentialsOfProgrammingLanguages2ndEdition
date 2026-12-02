@@ -1,14 +1,15 @@
 # Essentials of Programming Languages, 2nd edition: the book's code
 
-The Scheme code of *Essentials of Programming Languages*, second edition (Friedman, Wand and Haynes, MIT
-Press, 2001), kept to run and study.
+The Scheme code of *Essentials of Programming Languages*, second edition (Friedman, Wand
+and Haynes, MIT Press, 2001), kept to run and study.
 
 - [`upstream/`](upstream/): the authors' files, unmodified, as published at
-  <https://www.ccs.neu.edu/home/wand/eopl/mirror/>; their own notes are [`upstream/README`](upstream/README).
-- [`src/`](src/) and [`tests/`](tests/): a copy of those files that this repository corrects. Every
-  difference from the authors' text, with its reason, is in
-  [`tasks/reference/changes-from-upstream.md`](tasks/reference/changes-from-upstream.md). The commands
-  below run the copy.
+  <https://www.ccs.neu.edu/home/wand/eopl/mirror/>; their own notes are
+  [`upstream/README`](upstream/README).
+- [`src/`](src/) and [`tests/`](tests/): a copy of those files that this repository
+  corrects. Every difference from the authors' text, with its reason, is in
+  [`tasks/reference/changes-from-upstream.md`](tasks/reference/changes-from-upstream.md).
+  The commands below run the copy.
 
 ## Run it
 
@@ -32,8 +33,8 @@ At either prompt, load a chapter's file and run a program in the language it def
 ```
 
 > Load `chez/init.scm` or `gambit/init.scm`, as the two targets do, not the authors'
-> `upstream/chez-init.scm` directly: current Chez Scheme needs one adjustment the authors' file predates, and
-> the authors have no init file for Gambit. Why:
+> `upstream/chez-init.scm` directly: current Chez Scheme needs one adjustment the
+> authors' file predates, and the authors have no init file for Gambit. Why:
 > [`tasks/reference/chez-scheme-notes.md`](tasks/reference/chez-scheme-notes.md),
 > [`tasks/reference/gambit-scheme-notes.md`](tasks/reference/gambit-scheme-notes.md).
 
@@ -41,12 +42,13 @@ At either prompt, load a chapter's file and run a program in the language it def
 
 ## What to type, chapter by chapter
 
-Each row is typed at a fresh `make scheme` or `make gambit` prompt: load the file (two files where two are
-named, in that order), then type the line. Both systems give the answer shown (checked 2026-11-28). The
-entry differs by chapter: `run` for the interpreters, `type-check` in chapters 4 and 6, `cps` in chapter 8.
+Each row is typed at a fresh `make scheme` or `make gambit` prompt: load the file (two
+files where two are named, in that order), then type the line. Both systems give the
+answer shown (checked 2026-11-28). The entry differs by chapter: `run` for the
+interpreters, `type-check` in chapters 4 and 6, `cps` in chapter 8.
 
 | Section | Load | Type | Gives |
-|---|---|---|---|
+| -- | -- | -- | -- |
 | 3.5 procedures | `3-5.scm` | `(run "let f = proc (x) -(x,1) in (f 10)")` | `9` |
 | 3.6 `letrec` | `3-6-basis.scm`, `3-6-letrec1.scm` | `(run "letrec sum(n) = if zero?(n) then 0 else +(n, (sum sub1(n))) in (sum 4)")` | `10` |
 | 3.7 assignment | `3-7.scm` | `(run "let x = 1 in let y = set x = 5 in x")` | `5` |
@@ -68,12 +70,13 @@ entry differs by chapter: `run` for the interpreters, `type-check` in chapters 4
 | 8.5 `letcc` and `throw` | `8-5print.scm` | `(cps "letcc j in add1(throw 3 to j)")` | `(lambda (k1) (let ((j k1)) (j 3)))`: the `add1` is dropped |
 | 8.5 assignment | `8-5set.scm` | `(cps "let x = 1 in set x = add1(x)")` | `(lambda (k1) (let ((x 1)) (derefc x (lambda (v2) (let ((v1 (add1 v2))) (setc x v1 k1))))))` |
 
-`(run-all)` after a load runs that file's tests (`(check-all)` for the type checkers, `(cps-all)` in
-chapter 8). The other files of each chapter, what each needs loaded first, and the chapter 1 and 2
-procedures are in [`tasks/reference/upstream-file-inventory.md`](tasks/reference/upstream-file-inventory.md).
+`(run-all)` after a load runs that file's tests (`(check-all)` for the type checkers,
+`(cps-all)` in chapter 8). The other files of each chapter, what each needs loaded
+first, and the chapter 1 and 2 procedures are in
+[`tasks/reference/upstream-file-inventory.md`](tasks/reference/upstream-file-inventory.md).
 
 ## Licence
 
-The code in `upstream/` is the authors', and `src/` and `tests/` are copies of it with corrections. The
-authors state no licence for it; what is known is in
+The code in `upstream/` is the authors', and `src/` and `tests/` are copies of it with
+corrections. The authors state no licence for it; what is known is in
 [`tasks/reference/upstream-code-licence.md`](tasks/reference/upstream-code-licence.md).
