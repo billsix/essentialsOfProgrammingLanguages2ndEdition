@@ -4,3 +4,5 @@
 !entrypoint/01-install-base.sh
 !entrypoint/02-install-schemes.sh
 !entrypoint/scheme-versions.sh
+!entrypoint/install-mdformat.sh
+!entrypoint/mdformat-requirements.txt
