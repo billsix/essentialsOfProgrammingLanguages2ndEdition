@@ -105,3 +105,12 @@ image-import: ## Load an image tar: make image-import FILE=foo.tar
 help: ## Show this help
 	@grep --extended-regexp '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: format
+format: format-markdown ## Format the repo (its Markdown, with mdformat)
+
+.PHONY: format-markdown
+format-markdown: image ## Rewrap the repo's Markdown to 88 columns (mdformat in the image; .mdformat.toml)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm --entrypoint /bin/bash \
+		-v $(CURDIR):/markdown:z -w /markdown $(CONTAINER_NAME) \
+		entrypoint/format-markdown.sh
