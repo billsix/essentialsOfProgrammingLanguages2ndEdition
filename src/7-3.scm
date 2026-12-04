@@ -197,9 +197,14 @@
   (lambda ()
     (cases procval proc
       (closure (ids body old-env)
-        (set! exp body)
-        (set! env (extend-env ids args old-env))
-        (eval-expression)))))
+        (if (= (length ids) (length args))
+            (begin
+              (set! exp body)
+              (set! env (extend-env ids args old-env))
+              (eval-expression))
+            (eopl:error 'apply-procval
+                   "wrong number of arguments to procedure ~s"
+                   ids))))))
                
 ;;;;;;;;;;;;;;;; continuations ;;;;;;;;;;;;;;;;
 

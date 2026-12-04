@@ -87,11 +87,15 @@
           (super-name (method->super-name method))
           (field-ids (method->field-ids method))       
           (fields (object->fields self)))
-      (eval-expression body
-        (extend-env
-          (cons '%super (cons 'self ids))
-          (cons super-name (cons self args))
-          (extend-env-refs field-ids fields (empty-env)))))))
+      (if (= (length ids) (length args))
+          (eval-expression body
+            (extend-env
+              (cons '%super (cons 'self ids))
+              (cons super-name (cons self args))
+              (extend-env-refs field-ids fields (empty-env))))
+          (eopl:error 'apply-method
+                 "wrong number of arguments to method ~s"
+                 ids)))))
 
 (define rib-find-position
   (lambda (name symbols)

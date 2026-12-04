@@ -50,8 +50,8 @@ then under Gambit Scheme, each group in a process of its own:
   `define-datatype.scm`'s own examples, and the fixes that need a fresh process;
 - three groups judged by their recorded output (`test7-6`, `test3-9`, `check-7-3`).
 
-Its last line per system gives the counts: 1103 tests in 40 groups, 1017 compared and 86
-skipped, as of 2026-11-28. Both systems pass. What Chez 10 needed, and how the gate
+Its last line per system gives the counts: 1165 tests in 40 groups, 1079 compared and 86
+skipped, as of 2026-12-04. Both systems pass. What Chez 10 needed, and how the gate
 reads results: `tasks/reference/chez-scheme-notes.md`; what Gambit needed:
 `tasks/reference/gambit-scheme-notes.md`; how to add a test:
 `tasks/reference/upstream-infrastructure.md` ("What this repository adds in `tests/`").
@@ -63,17 +63,15 @@ cannot change, so it needs running only when the image's Scheme systems change.
 **Latest review:** `tasks/review/2026/11/28/repo-review.md` (a frozen record; act on it
 through tasks that cite its sections). It found defects in the authors' code. **Decided
 2026-11-28 (William Emerison Six <billsix@gmail.com>):** `upstream/` stays as imported,
-and the defects are fixed in the copy. All but one are fixed (2026-11-28); each fix, and
-what was left alone, is in `tasks/reference/changes-from-upstream.md`, and the six tasks
-that did the work are in `tasks/archive/2026/11/28/`.
+and the defects are fixed in the copy (2026-11-28, the last on 2026-12-04); each fix,
+and what was left alone, is in `tasks/reference/changes-from-upstream.md`, and the tasks
+that did the work are in `tasks/archive/2026/11/28/` and `tasks/archive/2026/12/04/`.
 
 Open tasks:
 
-1. `tasks/check-the-number-of-arguments-in-procedure-calls.md` — the one defect of the
-   review not yet fixed; proposed, waiting for his go-ahead.
-2. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four
+1. `tasks/decide-how-to-handle-the-missing-upstream-licence.md` — his choice among four
    options, put off by him on 2026-11-28 ("we will deal with that later").
-3. Three research tasks about other books' code, each for a repository of its own:
+2. Three research tasks about other books' code, each for a repository of its own:
    `tasks/research-source-code-for-the-schemer-books.md`,
    `tasks/research-source-code-for-sicp.md`, `tasks/research-source-code-for-paip.md`.
 
