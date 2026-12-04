@@ -58,11 +58,15 @@
           (super-name (class-name->super-name host-name))
           (field-ids (roll-up-field-ids host-name))   ;\new2
           (fields (object->fields self)))
-      (eval-expression body
-        (extend-env
-          (cons '%super (cons 'self ids))
-          (cons super-name (cons self args))
-          (extend-env-refs field-ids fields (empty-env))))))) ;\new1
+      (if (= (length ids) (length args))
+          (eval-expression body
+            (extend-env
+              (cons '%super (cons 'self ids))
+              (cons super-name (cons self args))
+              (extend-env-refs field-ids fields (empty-env)))) ;\new1
+          (eopl:error 'apply-method
+                 "wrong number of arguments to method ~s"
+                 ids)))))
 
 ;^ 5-4-2
 (define roll-up-field-ids               

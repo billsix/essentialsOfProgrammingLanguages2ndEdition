@@ -110,16 +110,20 @@
 
 (define apply-method                    
   (lambda (method host-name self args)
-    (eval-expression (method->body method) 
-      (extend-env
-        (cons '%super (cons 'self (method->ids method))) 
-        (cons
-          (method->super-name method) ;; 5-4-4
-          (cons self args))
-        (extend-env-refs         
-          (method->field-ids method) 
-          (object->fields self)
-          (empty-env))))))
+    (if (= (length (method->ids method)) (length args))
+        (eval-expression (method->body method) 
+          (extend-env
+            (cons '%super (cons 'self (method->ids method))) 
+            (cons
+              (method->super-name method) ;; 5-4-4
+              (cons self args))
+            (extend-env-refs         
+              (method->field-ids method) 
+              (object->fields self)
+              (empty-env))))
+        (eopl:error 'apply-method
+               "wrong number of arguments to method ~s"
+               (method->ids method)))))
 
 (define rib-find-position               
   (lambda (name symbols)

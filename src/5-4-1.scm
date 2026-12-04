@@ -64,12 +64,16 @@
     (let ((ids (method-decl->ids m-decl))
           (body (method-decl->body m-decl))
           (super-name (class-name->super-name host-name)))
-      (eval-expression body
-        (extend-env
-          (cons '%super (cons 'self ids))
-          (cons super-name (cons self args))
-          (build-field-env 
-            (view-object-as self host-name)))))))
+      (if (= (length ids) (length args))
+          (eval-expression body
+            (extend-env
+              (cons '%super (cons 'self ids))
+              (cons super-name (cons self args))
+              (build-field-env 
+                (view-object-as self host-name))))
+          (eopl:error 'apply-method
+                 "wrong number of arguments to method ~s"
+                 ids)))))
 
 (define build-field-env
   (lambda (parts)

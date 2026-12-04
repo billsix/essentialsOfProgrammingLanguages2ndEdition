@@ -177,6 +177,45 @@ proc(f) let foo = proc(foo,ls)
 (add-test! 'lang3-5 'character-that-begins-no-token-inside-a-program
   "+(1, @ 2)" 'error)
 
+;;;;;;;;;;;;;;;; procedure calls (apply-procval) ;;;;;;;;;;;;;;;;
+
+;; A procedure called with more or fewer arguments than it has parameters is
+;; an error, reported through eopl:error (src/3-9.scm checks it; the other
+;; interpreters of chapters 3 to 5 now do too). In the group of section 3.5,
+;; like the scanner tests above.
+
+(add-test! 'lang3-5 'procedure-call-with-an-argument-too-many
+  "(proc (x) x 1 2)" 'error)
+
+(add-test! 'lang3-5 'procedure-call-with-an-argument-too-few
+  "(proc (x, y) y 1)" 'error)
+
+;; The same in the typed languages of chapter 4. The type checker rejects
+;; these programs too, but the groups also run them, unchecked; the book's own
+;; test of this, wrong-no-of-args, is marked not to run.
+
+(add-typed-test! 'lang4-2 'procedure-call-with-an-argument-too-many
+  "(proc (int x) x 1 2)" 'error 'error)
+
+(add-typed-test! 'lang4-2 'procedure-call-with-an-argument-too-few
+  "(proc (int x, int y) y 1)" 'error 'error)
+
+;; The same for a method (apply-method in src/5-4-1.scm to src/5-4-4.scm).
+
+(add-test! 'oop 'method-call-with-an-argument-too-many "
+class c1 extends object
+  method initialize() 0
+  method id(x) x
+let o1 = new c1() in send o1 id(1, 2)"
+  'error)
+
+(add-test! 'oop 'method-call-with-an-argument-too-few "
+class c1 extends object
+  method initialize() 0
+  method second(x, y) y
+let o1 = new c1() in send o1 second(1)"
+  'error)
+
 ;;;;;;;;;;;;;;;; chapter 6, the translated method call (6-interp.scm) ;;;;;;;;;;;;;;;;
 
 ;; The argument of a method call has a side effect: it must happen once,

@@ -53,9 +53,22 @@ whole with a comment.)
   character and the parser saw a shorter program: `(run "+(1,2) @ junk ((")` gave 3.
   Every language of the book shares the scanner. (§4.1.1)
 
-- **Not changed yet:** a call with the wrong number of arguments is not checked in the
-  interpreters of chapters 3 to 5 (§4.2.7). The checks are to be added:
-  `tasks/check-the-number-of-arguments-in-procedure-calls.md`.
+### `src/3-5.scm`, `src/3-6-basis.scm`, `src/3-7.scm`, `src/3-8name.scm`, `src/3-8need.scm`, `src/3-8ref.scm`, `src/4-2.scm`, `src/4-3.scm`, `src/4-4.scm`, `src/5-3.scm`, `src/6-interp.scm`, `src/7-1.scm`, `src/7-2a.scm`, `src/7-2b.scm`, `src/7-3.scm`, `src/7-4.scm`, `src/7-5.scm`
+
+- **A procedure called with the wrong number of arguments is reported**
+  (`apply-procval`): "wrong number of arguments to procedure (x)", through `eopl:error`,
+  the check and message `src/3-9.scm` has in the original. Without it, extra arguments
+  were dropped (`(proc (x) x 1 2)` gave 1) and too few ended in the Scheme system's
+  `list-ref` or `vector-ref` error, which the harness cannot catch. In `7-3.scm`, the
+  register machine, the check wraps the three register assignments. The typed languages
+  of chapters 4 and 6 need it too: their type checker rejects such a call, but their
+  groups also run each program unchecked, and the book's own test of it
+  (`wrong-no-of-args`) is marked not to run. (§4.2.7 F1)
+
+### `src/5-4-1.scm`, `src/5-4-2.scm`, `src/5-4-3.scm`, `src/5-4-4.scm`
+
+- **A method called with the wrong number of arguments is reported** (`apply-method`):
+  "wrong number of arguments to method (x)", the same check. (§4.2.7 F1)
 
 ### `src/6-interp.scm`
 
@@ -193,11 +206,12 @@ whole with a comment.)
 - **`tests/check-8-5.scm`**: 16 checks of `8-5.scm`, which the book's driver leaves out:
   the nine programs of group `lang8-4` against that group's own answers, five of
   `throw`, and the two examples with `letcc` in the file itself.
-- **In `tests/added-tests.scm`:** two tests of the scanner in group `lang3-5`; one of
-  the method call and one of a failing cast in group `lang6`; five of `throw` in group
-  `lang8-5print`; three of generated names in each of `lang8-4`, `lang8-4danvy` and
-  `lang8-5set`; one of a handler that is not a procedure in `lang7-4`; four of the
-  statement language's errors in `lang3-9`.
+- **In `tests/added-tests.scm`:** two tests of the scanner and two of a procedure called
+  with an argument too many or too few in group `lang3-5`; two of the same for a method
+  in group `oop` and two in group `lang4-2`; one of the method call and one of a failing
+  cast in group `lang6`; five of `throw` in group `lang8-5print`; three of generated
+  names in each of `lang8-4`, `lang8-4danvy` and `lang8-5set`; one of a handler that is
+  not a procedure in `lang7-4`; four of the statement language's errors in `lang3-9`.
 - **`tests/check-7-6.scm`**: five checks that a query's answers do not depend on its
   variables' names or on earlier queries.
 - **`tests/check-7-3.scm`**: two checks, judged by recorded output, which holds the

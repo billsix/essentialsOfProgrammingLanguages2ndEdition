@@ -200,7 +200,11 @@
   (lambda (proc args)
     (cases procval proc
       (closure (ids body env)
-        (eval-expression body (extend-env ids args env))))))
+        (if (= (length ids) (length args))
+            (eval-expression body (extend-env ids args env))
+            (eopl:error 'apply-procval
+                   "wrong number of arguments to procedure ~s"
+                   ids))))))
                
 ;;;;;;;;;;;;;;;; references ;;;;;;;;;;;;;;;;
 
